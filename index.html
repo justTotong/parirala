@@ -1,0 +1,1404 @@
+<!DOCTYPE html>
+<html lang="fil">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c1150">
+<title>Perya ni Juan</title>
+<!-- Optional web fonts: used when online, falls back to system fonts when offline -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" media="print" onload="this.media='all'">
+<style>
+/* Night-carnival theme: indigo sky, ticket-paper cards, perya bulbs; each booth group and difficulty has its own color. */
+:root{
+  --night:#140d36; --night2:#2d1b6b;
+  --paper:#fff8ea; --paper2:#efe1c4; --ink:#24174d; --muted:#6b5f8f; --line:#e0cfae;
+  --gold:#ffc93c; --gold-d:#cf9300; --red:#ff4d6d; --red-d:#c22448; --teal:#2ec4b6; --teal-d:#138a7f;
+  --violet:#9b5de5; --violet-d:#6a33b5; --pink:#f15bb5;
+  --ok:#139a4a; --ok-bg:#d9f8e5; --bad:#e11d48; --bad-bg:#ffe1e7;
+  --on-dark:#f6f1ff; --on-dark-m:#c6badf;
+  --wc:var(--gold); --wd:var(--gold-d); --mc:var(--gold);
+  --display:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",Verdana,system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--night)}
+body{position:relative;z-index:0;margin:0;min-height:100vh;color:var(--on-dark);font-family:var(--body);font-size:17px;line-height:1.5;
+  background:
+    radial-gradient(1.6px 1.6px at 20% 30%,#ffffffaa 50%,transparent 52%) 0 0/190px 150px,
+    radial-gradient(1.2px 1.2px at 70% 65%,#ffffff88 50%,transparent 52%) 0 0/130px 120px,
+    radial-gradient(ellipse at 50% -15%,#5a35b8 0,transparent 60%),
+    linear-gradient(180deg,var(--night2),var(--night) 70%);
+  background-attachment:fixed}
+body::before{content:"";position:fixed;inset:-20%;z-index:-1;pointer-events:none;
+  background:radial-gradient(30% 28% at 15% 25%,#ff4d6d26,transparent 70%),radial-gradient(28% 28% at 85% 35%,#2ec4b626,transparent 70%),radial-gradient(40% 35% at 50% 95%,#9b5de538,transparent 70%)}
+img{max-width:100%}
+[hidden]{display:none!important}
+h1,h2,h3{font-family:var(--display);line-height:1.1;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+
+/* perya bulbs */
+.bulbs{height:30px;padding-top:env(safe-area-inset-top,0px);box-sizing:content-box;background:
+  radial-gradient(circle at 15px 20px,var(--gold) 0 5px,transparent 6px) 0 0/120px 30px repeat-x,
+  radial-gradient(circle at 45px 20px,var(--red) 0 5px,transparent 6px) 0 0/120px 30px repeat-x,
+  radial-gradient(circle at 75px 20px,var(--teal) 0 5px,transparent 6px) 0 0/120px 30px repeat-x,
+  radial-gradient(circle at 105px 20px,var(--pink) 0 5px,transparent 6px) 0 0/120px 30px repeat-x,
+  linear-gradient(#ffffff38,#ffffff38) 0 12px/100% 2px no-repeat;
+  background-origin:content-box;background-clip:content-box}
+
+.wrap{max-width:780px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-right,0px)) 96px max(16px,env(safe-area-inset-left,0px))}
+.screen{display:flex;flex-direction:column;gap:18px;padding-top:12px;animation:enter .45s cubic-bezier(.2,.8,.2,1) both}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;align-items:center}
+.muted{color:var(--muted)}
+.card{background:var(--paper);color:var(--ink);border-radius:22px;padding:22px;box-shadow:0 12px 30px #0007,inset 0 -5px 0 var(--paper2)}
+.glass{background:linear-gradient(160deg,#ffffff1c,#ffffff08);border:1px solid #ffffff2a;border-radius:22px;padding:18px;backdrop-filter:blur(8px);box-shadow:0 12px 30px #0004}
+
+/* ---------- buttons ---------- */
+.btn{--c1:#ffd966;--c2:#ffb703;--cd:#c98a00;--t:var(--ink);--glow:#ffc93c77;
+  position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:var(--display);font-weight:800;font-size:1.1rem;letter-spacing:.01em;line-height:1.1;color:var(--t);
+  background:linear-gradient(180deg,var(--c1),var(--c2));border:0;border-radius:16px;padding:13px 24px;cursor:pointer;user-select:none;
+  box-shadow:0 6px 0 var(--cd),0 12px 24px -6px var(--glow),inset 0 1px 0 #ffffff90;
+  transition:transform .15s cubic-bezier(.3,1.6,.6,1),box-shadow .15s,filter .15s}
+.btn::before{content:"";position:absolute;inset:2px 8px auto;height:46%;border-radius:12px 12px 50% 50%/12px 12px 30% 30%;background:linear-gradient(#ffffff75,#ffffff00);z-index:-1;pointer-events:none}
+.btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);transition:left .55s;pointer-events:none}
+.btn:hover:not(:disabled){transform:translateY(-3px);filter:saturate(1.15) brightness(1.04);box-shadow:0 9px 0 var(--cd),0 18px 30px -6px var(--glow),inset 0 1px 0 #ffffff90}
+.btn:hover:not(:disabled)::after{left:135%}
+.btn:active:not(:disabled){transform:translateY(5px);box-shadow:0 1px 0 var(--cd),0 4px 10px -4px var(--glow),inset 0 1px 0 #ffffff90}
+.btn:disabled{filter:grayscale(.85);opacity:.5;cursor:not-allowed}
+.btn .ic{display:inline-grid;place-items:center;width:1.7em;height:1.7em;margin:-4px 0 -4px -8px;border-radius:10px;background:#ffffff4d;font-size:.95em;box-shadow:inset 0 -2px 0 #0000001a}
+.btn.red{--c1:#ff7390;--c2:#ff3d62;--cd:#b81d42;--t:#fff;--glow:#ff4d6d88}
+.btn.teal{--c1:#5ee0d3;--c2:#22b5a7;--cd:#0f7f75;--t:#04302b;--glow:#2ec4b688}
+.btn.violet{--c1:#b98af0;--c2:#8b4be0;--cd:#5d2aa6;--t:#fff;--glow:#9b5de588}
+.btn.green{--c1:#5be38e;--c2:#22c55e;--cd:#15803d;--t:#05341a;--glow:#22c55e88}
+.btn.paper{--c1:#fff;--c2:#f7eedb;--cd:var(--line);--t:var(--ink);--glow:#0003}
+.btn.ghost{--c1:#ffffff1f;--c2:#ffffff0d;--cd:#00000066;--t:var(--on-dark);--glow:#0000;border:1.5px solid #ffffff33;backdrop-filter:blur(6px)}
+.btn.ghost::before{opacity:.25}
+.btn.ghost:hover:not(:disabled){--c1:#ffffff2e;--c2:#ffffff17}
+.btn.sm{font-size:.95rem;padding:9px 15px;border-radius:13px}
+.btn.sm .ic{margin-left:-6px;width:1.6em;height:1.6em;border-radius:8px}
+.btn.lg{font-size:1.3rem;padding:16px 32px;border-radius:18px}
+.btn.arm{--c1:#ff7390;--c2:#ff3d62;--cd:#b81d42;--t:#fff}
+.btn.ready{animation:ready 1.6s ease-in-out infinite}
+.rip{position:absolute;border-radius:50%;background:#ffffff70;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none;z-index:2}
+
+/* logo */
+.logo{text-align:center;font-family:var(--display);font-weight:800;line-height:.9;padding-top:6px}
+.logo .l1{display:block;font-size:clamp(2.8rem,11vw,4.4rem);color:var(--gold);letter-spacing:.02em;
+  text-shadow:0 0 18px #ffc93c88,0 4px 0 var(--gold-d),0 9px 18px #0009}
+.logo .l2{display:inline-block;font-size:clamp(1.25rem,5vw,1.7rem);color:#fff;background:var(--red);padding:4px 18px 2px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 4px 0 var(--red-d);margin-top:8px}
+
+/* prelude */
+.scene{border-radius:22px;overflow:hidden;background:linear-gradient(#2f1c74,#1b1050);box-shadow:inset 0 0 0 2px #ffffff22,0 12px 30px #0006}
+.scene svg{display:block;width:100%;height:auto}
+.scene.in svg{animation:sceneIn .7s cubic-bezier(.2,.8,.2,1) both}
+.scene-card{font-size:1.15rem;min-height:7.2em;position:relative}
+.scene-card .who-says{display:inline-block;font-family:var(--display);font-weight:800;font-size:.85rem;color:#fff;background:var(--violet);padding:2px 12px;border-radius:99px;margin-bottom:8px}
+.typing::after{content:"▌";color:var(--violet);animation:blink .7s steps(2) infinite}
+.scene-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.dots{display:flex;gap:8px}
+.dots i{width:10px;height:10px;border-radius:99px;background:#ffffff40;transition:width .3s,background .3s}
+.dots i.on{width:30px;background:var(--gold)}
+.wheel{transform-box:fill-box;transform-origin:center;animation:spin 20s linear infinite}
+.blink{animation:blink 1.1s ease-in-out infinite alternate}
+.flag{transform-box:fill-box;transform-origin:left center;animation:flag .8s ease-in-out infinite alternate}
+.coinfly{animation:fly 2.4s ease-in infinite}
+.bob{animation:bob 1.6s ease-in-out infinite alternate}
+.waving{transform-box:fill-box;transform-origin:0% 100%;animation:wave .5s ease-in-out infinite alternate}
+.sparkle{transform-box:fill-box;transform-origin:center;animation:sparkle 1.4s ease-in-out infinite}
+
+/* register */
+.form{display:flex;flex-direction:column;gap:16px}
+.form h2{font-size:1.6rem}
+.field{display:flex;flex-direction:column;gap:6px;font-weight:700}
+.field small{font-weight:400;color:var(--muted)}
+.glass .field small{color:var(--on-dark-m)}
+.input{font:inherit;font-size:1.15rem;padding:12px 14px;border-radius:14px;border:3px solid var(--line);background:#fff;color:var(--ink);width:100%;transition:border-color .2s,box-shadow .2s}
+.input:focus{outline:none;border-color:var(--violet);box-shadow:0 0 0 4px #9b5de533}
+.avatars{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+.av{font-size:1.8rem;aspect-ratio:1;border-radius:16px;border:3px solid var(--line);background:#fff;cursor:pointer;transition:transform .15s,border-color .15s;padding:0}
+.av:hover{transform:scale(1.08) rotate(-4deg)}
+.av[aria-checked="true"]{border-color:var(--violet);background:#efe4ff;transform:scale(1.1);box-shadow:0 0 0 4px #9b5de533}
+.players{display:flex;flex-direction:column;gap:8px}
+.players h3{font-size:1.15rem}
+.pl{display:flex;align-items:center;gap:12px;text-align:left;padding:10px 14px;border-radius:16px;border:1.5px solid #ffffff2a;background:linear-gradient(160deg,#ffffff1c,#ffffff08);cursor:pointer;transition:transform .15s,background .15s,border-color .15s}
+.pl:hover{border-color:var(--gold);transform:translateX(4px)}
+.pl .pa{font-size:1.9rem}
+.pl b{display:block;font-family:var(--display);font-size:1.15rem}
+.pl small{color:var(--on-dark-m)}
+.pl .go-ic{margin-left:auto;font-size:1.3rem;color:var(--gold)}
+
+/* home */
+.profile{display:flex;flex-direction:column;gap:14px}
+.prof-top{display:flex;align-items:center;gap:14px}
+.ava{width:70px;height:70px;flex:none;display:grid;place-items:center;font-size:2.4rem;border-radius:50%;position:relative;
+  background:radial-gradient(circle at 35% 30%,#fff,#ffe6a0);box-shadow:0 0 0 4px var(--gold),0 6px 16px #0006}
+.ava .lv{position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);font-family:var(--display);font-weight:800;font-size:.75rem;white-space:nowrap;
+  background:linear-gradient(135deg,var(--pink),var(--violet));color:#fff;padding:1px 9px;border-radius:99px;box-shadow:0 2px 0 var(--violet-d)}
+.who{min-width:0;flex:1}
+.who h1{font-size:1.75rem;color:#fff;overflow-wrap:anywhere}
+.who p{color:var(--on-dark-m);font-size:.92rem}
+.rank{display:inline-block;background:var(--violet);color:#fff;font-size:.78rem;font-weight:700;padding:1px 10px;border-radius:99px;margin-right:6px}
+.chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.chip{background:#00000030;border:1px solid #ffffff20;border-radius:16px;padding:8px 6px;text-align:center;min-width:0}
+.chip b{display:block;font-family:var(--display);font-size:1.15rem;color:#fff;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip small{color:var(--on-dark-m);font-size:.74rem}
+.meter .lab{display:flex;justify-content:space-between;gap:8px;font-size:.85rem;color:var(--on-dark-m);margin-bottom:6px}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bar-track{height:14px;border-radius:99px;background:#00000045;overflow:hidden;box-shadow:inset 0 2px 4px #0006}
+.bar-fill{height:100%;border-radius:inherit;width:0;transition:width 1s cubic-bezier(.2,.8,.2,1);
+  background:linear-gradient(90deg,var(--gold),#ffe9a3,var(--gold)) 0 0/200% 100%;animation:shine 2.5s linear infinite}
+.bar-fill.xp{background:linear-gradient(90deg,var(--pink),var(--violet),var(--pink)) 0 0/200% 100%}
+.bar-fill.lv{background:linear-gradient(90deg,var(--wc),var(--gold),var(--wc)) 0 0/200% 100%}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.intro{color:var(--on-dark-m);text-align:center;max-width:58ch;margin:0 auto}
+
+.mix-card{position:relative;overflow:hidden;display:flex;align-items:center;gap:16px;text-align:left;padding:18px 20px;border-radius:22px;border:0;cursor:pointer;color:#fff;
+  background:linear-gradient(120deg,#ff4d6d,#9b5de5 50%,#2ec4b6) 0 50%/200% 200%;box-shadow:0 7px 0 #45237f,0 18px 30px -8px #9b5de5aa;transition:transform .15s,box-shadow .15s}
+.mix-card:hover{transform:translateY(-3px);box-shadow:0 10px 0 #45237f,0 24px 36px -8px #9b5de5cc}
+.mix-card:active{transform:translateY(4px);box-shadow:0 3px 0 #45237f}
+.mix-card .dice{font-size:2.8rem;flex:none}
+.mix-card b{font-family:var(--display);font-size:1.45rem;display:block;line-height:1.1;text-shadow:0 2px 0 #0003}
+.mix-card small{display:block;opacity:.95;font-size:.88rem}
+.mix-card .cta{margin-left:auto;flex:none;background:#fff;color:var(--ink);font-family:var(--display);font-weight:800;padding:9px 16px;border-radius:12px;box-shadow:0 4px 0 #0003;white-space:nowrap}
+
+.world{display:flex;flex-direction:column;gap:12px}
+.world-head{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:18px;background:linear-gradient(135deg,var(--wc),var(--wd));color:#fff;box-shadow:0 6px 0 #0003}
+.w-icon{font-size:1.7rem;width:50px;height:50px;display:grid;place-items:center;background:#ffffff33;border-radius:14px;flex:none}
+.world-head h2{font-size:1.5rem;text-shadow:0 2px 0 #0002}
+.world-head p{font-size:.86rem;opacity:.95}
+.w-prog{margin-left:auto;font-weight:700;background:#00000030;padding:4px 10px;border-radius:99px;white-space:nowrap;font-size:.86rem}
+.tickets{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.ticket{position:relative;overflow:hidden;display:grid;grid-template-columns:60px 1fr;text-align:left;padding:0;border:0;border-radius:16px;background:var(--paper);color:var(--ink);cursor:pointer;
+  box-shadow:0 5px 0 var(--paper2),0 10px 20px #0005;transition:transform .18s,box-shadow .18s;animation:enter .5s both;min-width:0}
+.ticket:hover{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 9px 0 var(--paper2),0 16px 26px #0006,0 0 0 3px var(--wc)}
+.ticket:active{transform:translateY(2px)}
+.stub{display:grid;place-items:center;background:linear-gradient(180deg,var(--wc),var(--wd));color:#fff;font-family:var(--display);font-weight:800;font-size:1.7rem;border-right:3px dashed var(--paper);text-shadow:0 2px 0 #0002}
+.tbody{padding:12px 14px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.tbody b{font-family:var(--display);font-size:1.1rem;line-height:1.15;padding-right:18px}
+.tbody span{color:var(--muted);font-size:.82rem}
+.tfoot{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stars{display:inline-flex;gap:2px;font-size:1.15rem;line-height:1}
+.stars i{font-style:normal;color:#d8cbb0}
+.stars i.on{color:var(--gold);text-shadow:0 1px 0 var(--gold-d)}
+.pips{display:flex;gap:4px}
+.pip{width:20px;height:7px;border-radius:9px;background:#24174d1f}
+.pip.on{background:var(--pc);box-shadow:0 0 6px var(--pc)}
+.check{position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--ok);color:#fff;font-size:.75rem;font-weight:800}
+.note{color:var(--on-dark-m);font-size:.82rem;border-top:2px dashed #ffffff25;padding-top:14px;text-align:center}
+
+/* difficulty sheet */
+.sheet-back{position:fixed;inset:0;z-index:70;background:#0b0620b8;backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center;
+  padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px));animation:fadeIn .2s}
+@media (min-width:620px){.sheet-back{align-items:center}}
+.sheet{width:min(560px,100%);max-height:92vh;overflow:auto;display:flex;flex-direction:column;gap:12px;animation:sheetUp .4s cubic-bezier(.2,1.3,.4,1)}
+.sheet-head{display:flex;align-items:flex-start;gap:12px}
+.sheet-head h2{font-size:1.45rem}
+.sheet-head .x{margin-left:auto;flex:none}
+.mode{--mc:#22c55e;position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;text-align:left;width:100%;padding:14px 16px;border-radius:18px;
+  border:3px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;box-shadow:0 5px 0 var(--line);transition:transform .15s cubic-bezier(.3,1.6,.6,1),border-color .15s,box-shadow .15s}
+.mode:hover{transform:translateY(-3px);border-color:var(--mc);box-shadow:0 8px 0 var(--mc),0 12px 24px -8px var(--mc)}
+.mode:active{transform:translateY(3px);box-shadow:0 2px 0 var(--mc)}
+.mode.last{border-color:var(--mc)}
+.m-ic{flex:none;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;font-size:1.8rem;background:linear-gradient(160deg,#ffffff55,#ffffff00),var(--mc);box-shadow:inset 0 -4px 0 #0002}
+.m-body{display:flex;flex-direction:column;gap:2px;min-width:0}
+.m-body b{font-family:var(--display);font-size:1.25rem;line-height:1.1}
+.m-body b em{font-style:normal;font-size:.8rem;color:var(--mc);margin-left:6px;letter-spacing:.06em;text-transform:uppercase}
+.m-body small{color:var(--muted);font-size:.84rem}
+.m-best{display:flex;align-items:center;gap:8px;font-size:.8rem;font-weight:700;margin-top:2px;flex-wrap:wrap}
+.m-go{margin-left:auto;flex:none;font-size:1.5rem;color:var(--mc);font-weight:800}
+.last-tag{position:absolute;top:8px;right:10px;font-size:.68rem;font-weight:800;color:#fff;background:var(--mc);padding:1px 8px;border-radius:99px}
+
+/* play */
+.bar{display:flex;align-items:center;gap:12px}
+.bar .bar-track{flex:1}
+.count{font-variant-numeric:tabular-nums;color:var(--on-dark-m);font-weight:700;white-space:nowrap}
+.hud{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{background:var(--wc);color:#fff;font-weight:700;padding:4px 12px;border-radius:99px;font-size:.86rem}
+.tag.mode-tag{background:var(--mc)}
+.hud-chip{background:#ffffff16;border:1px solid #ffffff28;padding:4px 12px;border-radius:99px;font-weight:700;font-variant-numeric:tabular-nums;transition:opacity .3s}
+.hud-chip.off{opacity:.4}
+.hud .pts{margin-left:auto}
+.bump{animation:bump .45s}
+.lvt{font-size:1.65rem;color:#fff}
+.how{color:var(--on-dark-m)}
+.from{font-size:.85rem;color:var(--on-dark-m);margin-top:-12px}
+.passage{background:#ffffff12;border-left:5px solid var(--wc);border-radius:12px;padding:12px 16px;font-size:.98rem}
+.stage{display:flex;flex-direction:column;gap:18px;min-width:0;animation:qIn .45s cubic-bezier(.2,.8,.2,1) both}
+.qhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:-6px}
+.qlabel{font-family:var(--display);font-weight:800;color:var(--wc);font-size:.95rem;letter-spacing:.04em;text-transform:uppercase}
+.timer{position:relative;width:50px;height:50px;flex:none}
+.timer svg{width:100%;height:100%;transform:rotate(-90deg)}
+.timer circle{fill:none;stroke-width:4.5}
+.tr-bg{stroke:var(--paper2)}
+.tr-fg{stroke:var(--mc);stroke-linecap:round;stroke-dasharray:100;transition:stroke .3s}
+.timer span{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.timer.low .tr-fg{stroke:var(--bad)}
+.timer.low span{color:var(--bad)}
+.timer.low{animation:bump .5s infinite}
+.sent{font-size:1.28rem;line-height:2.1;overflow-wrap:anywhere}
+.sent.plain{line-height:1.45;font-weight:700}
+.sent mark{background:var(--gold);color:var(--ink);border-radius:6px;padding:0 8px;font-weight:800;box-shadow:0 2px 0 var(--gold-d)}
+.slot{display:inline-flex;gap:4px;vertical-align:middle;background:var(--paper2);border-radius:12px;padding:3px;margin:0 2px}
+.o,.w{position:relative;color:var(--ink);background:linear-gradient(180deg,#fff,#fbf5e9);border:2px solid var(--line);border-radius:12px;cursor:pointer;
+  transition:transform .14s cubic-bezier(.3,1.6,.6,1),box-shadow .14s,background .15s,border-color .15s}
+.o{overflow:hidden;padding:6px 14px;min-height:44px;line-height:1.3;box-shadow:0 4px 0 var(--line)}
+.w{padding:0 6px;margin:0 1px;line-height:1.5;font-size:1.25rem;border-style:dashed}
+.o:hover:not(:disabled),.w:hover:not(:disabled){transform:translateY(-2px);border-color:var(--wc);box-shadow:0 6px 0 var(--wc)}
+.w:hover:not(:disabled){box-shadow:none}
+.o:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.o:disabled,.w:disabled{cursor:default}
+.o[aria-pressed="true"],.w[aria-pressed="true"],.w.changed{background:linear-gradient(180deg,#ffe07a,#ffc93c);border-color:var(--gold-d);border-style:solid;box-shadow:0 4px 0 var(--gold-d),0 0 0 4px #ffc93c55;font-weight:700}
+.o.right,.w.right{background:linear-gradient(180deg,#eafff1,var(--ok-bg));border-color:var(--ok);border-style:solid;box-shadow:0 4px 0 var(--ok);font-weight:700;animation:pop .45s}
+.o.wrong,.w.wrong{background:var(--bad-bg);border-color:var(--bad);border-style:solid;box-shadow:0 4px 0 var(--bad);text-decoration:line-through}
+.o.right::after,.o.wrong::after{position:absolute;top:-1px;right:-1px;width:20px;height:20px;border-radius:0 10px 0 10px;display:grid;place-items:center;font-size:.7rem;font-weight:800;color:#fff}
+.o.right::after{content:"✓";background:var(--ok)}
+.o.wrong::after{content:"✕";background:var(--bad)}
+.o.gone{opacity:.22;filter:grayscale(1);transform:scale(.94);pointer-events:none}
+.hinted{animation:hintGlow 1s ease-in-out 3}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts .o{font-size:1.05rem;padding:9px 18px}
+.opts.stack{flex-direction:column}
+.opts.stack .o{text-align:left;padding:12px 16px;display:flex;align-items:flex-start;gap:12px}
+.o .k{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--paper2);font-family:var(--display);font-weight:800;box-shadow:inset 0 -2px 0 #0000001a}
+.o .kc{display:none;margin-right:8px;font-size:.7rem;font-weight:800;color:var(--muted);border:1.5px solid var(--line);border-radius:6px;padding:0 5px;vertical-align:2px}
+@media (hover:hover) and (pointer:fine){.o .kc{display:inline-block}}
+.tray{min-height:62px;border:3px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:#ffffff90}
+.tray:empty::before{content:"Pindutin ang mga salita ayon sa tamang ayos";color:var(--muted);font-size:.95rem;padding-left:4px}
+.label{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:700;margin-bottom:-10px}
+.fb{border-radius:16px;padding:14px 16px;display:flex;gap:12px;align-items:flex-start;animation:pop .4s}
+.fb .fi{font-size:1.9rem;line-height:1}
+.fb.ok{background:var(--ok-bg);border:2px solid var(--ok)}
+.fb.no{background:var(--bad-bg);border:2px solid var(--bad)}
+.fb b{font-family:var(--display);font-size:1.25rem;display:block}
+.fb p{margin-top:2px}
+.actions{display:flex;gap:12px;align-items:center;justify-content:flex-end;flex-wrap:wrap}
+.kbd-tip{order:3;flex-basis:100%;text-align:right;color:var(--on-dark-m);font-size:.78rem}
+@media not ((hover:hover) and (pointer:fine)){.kbd-tip{display:none}}
+.floaty{position:fixed;z-index:60;transform:translate(-50%,0);pointer-events:none;font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--gold);
+  text-shadow:0 2px 0 var(--gold-d),0 0 12px #000a;animation:floatUp 1s ease-out forwards;white-space:nowrap}
+
+/* result */
+.result{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.result h1{font-size:1.6rem}
+.bigstars{display:flex;gap:10px;font-size:3.8rem;line-height:1}
+.bigstars i{font-style:normal;color:#ddd0b5}
+.bigstars i.on{color:var(--gold);text-shadow:0 4px 0 var(--gold-d),0 0 22px #ffc93c99;animation:starIn .7s cubic-bezier(.3,1.6,.5,1) both}
+.big{font-family:var(--display);font-weight:800;font-size:3rem;line-height:1;font-variant-numeric:tabular-nums}
+.ribbons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ribbon{background:var(--red);color:#fff;font-family:var(--display);font-weight:800;padding:4px 18px;border-radius:8px;transform:rotate(-2deg);box-shadow:0 4px 0 var(--red-d);animation:pop .5s 1.1s both}
+.ribbon.violet{background:var(--violet);box-shadow:0 4px 0 var(--violet-d)}
+.ribbon.dark{background:#3b2f63;box-shadow:0 4px 0 #1f1740}
+.pills{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.pill{background:var(--paper2);border-radius:99px;padding:5px 14px;font-weight:700;font-size:.92rem}
+.newb{width:100%;display:flex;flex-direction:column;gap:10px;align-items:center;border-top:2px dashed var(--line);padding-top:14px}
+.newb h3{font-size:1.2rem}
+.newb .badges{display:flex;flex-wrap:wrap;justify-content:center}
+.newb .badge{width:170px}
+.missed{text-align:left;width:100%;border-top:2px dashed var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.missed h3{font-size:1.15rem}
+.missed div{font-size:.95rem;background:#fff;border-radius:12px;padding:10px 12px}
+.missed em{display:block;font-style:normal;color:var(--ok);font-weight:700;margin-top:2px}
+
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px;width:100%}
+.badge{background:var(--paper);color:var(--ink);border-radius:18px;padding:16px 12px;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center;
+  box-shadow:0 5px 0 var(--paper2),0 10px 20px #0005;animation:enter .5s both}
+.badge .bi{font-size:2.4rem;width:74px;height:74px;display:grid;place-items:center;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#fff6d6,var(--gold));box-shadow:0 0 0 4px #fff,0 0 0 7px var(--gold),0 6px 14px #0004}
+.badge b{font-family:var(--display);font-size:1.05rem;line-height:1.15;margin-top:6px}
+.badge small{font-size:.8rem;color:var(--muted)}
+.badge .when{font-size:.72rem;color:var(--ok);font-weight:700}
+.badge.locked{background:#ffffff0d;color:var(--on-dark-m);box-shadow:none;border:2px dashed #ffffff28}
+.badge.locked .bi{filter:grayscale(1);opacity:.35;background:#ffffff20;box-shadow:none}
+.badge.locked small{color:var(--on-dark-m)}
+.badge.fresh .bi{animation:badgeIn .9s cubic-bezier(.3,1.6,.5,1) both}
+
+/* leaderboard */
+.podium{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;align-items:end}
+.pod{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;min-width:0;animation:enter .6s both}
+.pod .pa{font-size:2.1rem;width:62px;height:62px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#fff,#ffe6a0);box-shadow:0 0 0 4px var(--pc),0 6px 16px #0006}
+.pod b{font-family:var(--display);font-size:1.05rem;line-height:1.1;overflow-wrap:anywhere;color:#fff}
+.pod small{color:var(--on-dark-m);font-size:.8rem}
+.pod .step{width:100%;border-radius:14px 14px 4px 4px;background:linear-gradient(180deg,var(--pc),#ffffff10);display:grid;place-items:start center;padding-top:8px;font-family:var(--display);font-weight:800;font-size:1.8rem;color:#fff;text-shadow:0 2px 0 #0003}
+.pod.p1 .step{height:120px}.pod.p2 .step{height:88px}.pod.p3 .step{height:66px}
+.pod.empty{opacity:.35}
+tr.me td{background:#ffc93c33}
+
+/* profile */
+.page-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.page-head h1{color:#fff;font-size:1.7rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.stat{background:var(--paper);color:var(--ink);border-radius:16px;padding:14px;box-shadow:0 4px 0 var(--paper2);animation:enter .5s both}
+.stat b{display:block;font-family:var(--display);font-size:1.7rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat small{color:var(--muted)}
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td .stars{font-size:.95rem}
+.sec-title{font-size:1.2rem;margin-bottom:8px}
+.danger{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.mtxt{font-weight:700;white-space:nowrap}
+
+/* music button, toasts, confetti */
+.music-fab{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:45;
+  width:52px;height:52px;border-radius:50%;border:3px solid var(--paper);background:linear-gradient(160deg,#b98af0,#8b4be0);color:#fff;font-size:1.4rem;cursor:pointer;
+  box-shadow:0 4px 0 var(--violet-d),0 8px 18px #0006;transition:transform .15s}
+.music-fab:hover{transform:translateY(-2px) scale(1.05)}
+.music-fab:active{transform:translateY(2px)}
+.music-fab.off{background:#4a3f72;box-shadow:0 4px 0 #2b2350,0 8px 18px #0006}
+.toasts{position:fixed;top:calc(12px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;z-index:80;width:min(420px,calc(100% - 32px));pointer-events:none}
+.toast{display:flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);padding:10px 16px;border-radius:16px;box-shadow:0 10px 30px #0008,inset 0 -4px 0 var(--paper2);font-weight:700;animation:toastIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.toast.out{animation:toastOut .35s forwards}
+.toast .ti{font-size:1.7rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:75}
+
+/* animations */
+@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+@keyframes fadeIn{from{opacity:0}}
+@keyframes sheetUp{from{opacity:0;transform:translateY(40px) scale(.97)}}
+@keyframes sceneIn{from{opacity:0;transform:scale(1.06)}}
+@keyframes qIn{from{opacity:0;transform:translateX(30px) rotate(1deg)}}
+@keyframes pop{0%{transform:scale(.85);opacity:0}60%{transform:scale(1.05);opacity:1}100%{transform:none}}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes bump{40%{transform:scale(1.22)}}
+@keyframes shine{to{background-position:-200% 0}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes blink{to{opacity:.3}}
+@keyframes flag{to{transform:skewY(-8deg) scaleX(.9)}}
+@keyframes fly{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(-170px,-70px) rotate(540deg);opacity:0}}
+@keyframes bob{to{transform:translateY(-6px)}}
+@keyframes wave{to{transform:rotate(-25deg)}}
+@keyframes sparkle{0%,100%{transform:scale(.4);opacity:.3}50%{transform:scale(1.2);opacity:1}}
+@keyframes floatUp{to{transform:translate(-50%,-60px);opacity:0}}
+@keyframes starIn{from{transform:scale(0) rotate(-180deg);opacity:0}}
+@keyframes badgeIn{0%{transform:scale(0) rotate(-30deg)}100%{transform:none}}
+@keyframes toastIn{from{transform:translateY(-30px) scale(.9);opacity:0}}
+@keyframes toastOut{to{transform:translateY(-20px);opacity:0}}
+@keyframes twinkle{50%{filter:brightness(1.35) saturate(1.2)}}
+@keyframes rip{to{transform:scale(1);opacity:0}}
+@keyframes ready{0%,100%{box-shadow:0 6px 0 var(--cd),0 12px 24px -6px var(--glow),0 0 0 0 #ffc93c99,inset 0 1px 0 #ffffff90}50%{box-shadow:0 6px 0 var(--cd),0 12px 24px -6px var(--glow),0 0 0 8px #ffc93c00,inset 0 1px 0 #ffffff90}}
+@keyframes hintGlow{50%{box-shadow:0 0 0 6px #9b5de577;border-color:var(--violet)}}
+@keyframes grad{50%{background-position:100% 50%}}
+@keyframes roll{0%,70%,100%{transform:rotate(0)}80%{transform:rotate(22deg) scale(1.1)}90%{transform:rotate(-15deg)}}
+@keyframes aurora{to{transform:translate(3%,-4%) rotate(6deg)}}
+.shake{animation:shake .45s}
+@media (prefers-reduced-motion:no-preference){
+  .bulbs{animation:twinkle 1.6s steps(2) infinite}
+  .ava{animation:bob 2.4s ease-in-out infinite alternate}
+  .mix-card{animation:grad 6s ease infinite}
+  .mix-card .dice{animation:roll 3s ease-in-out infinite}
+  body::before{animation:aurora 18s ease-in-out infinite alternate}
+  .music-fab:not(.off){animation:bob 1.2s ease-in-out infinite alternate}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+}
+@media (max-width:520px){
+  .chips{grid-template-columns:repeat(2,1fr)}
+  .meters{grid-template-columns:1fr}
+  .lvt{font-size:1.4rem}.sent{font-size:1.15rem}
+  .actions .btn.lg{flex:1}
+  .mix-card{flex-wrap:wrap}.mix-card .cta{margin-left:0}
+}
+</style>
+</head>
+<body>
+
+<div class="bulbs" aria-hidden="true"></div>
+<main id="app" class="wrap"></main>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<script>
+/* ---------- Question bank (from Gawaing Pampagsasanay sa Filipino) ---------- */
+const BANTAS=["Tuldok","Tutuldok","Kuwit","Pandamdam","Pananong","Gitling","Panipi"];
+const ASPEKTO=["Perpektibo","Imperpektibo","Kontemplatibo"];
+const PANGATNIG=["at","ngunit","o","sapagkat","kaya","kung","dahil","habang","pero","upang"];
+const NANG="Gamitin ang “nang” kapag sumasagot sa paano o kailan, o kapag katumbas ng “noong” o “upang”.";
+const NG="Gamitin ang “ng” kapag sinusundan ng pangngalan o nagpapakita ng pagmamay-ari.";
+const TEKSTO_A="Mahilig si Mark sa sports tuwing hapon naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan. Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman masipag siyang mag-ensayo. Hindi lang siya magaling sa soccer kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.";
+
+/* fixed:true keeps choice order (e.g. Tama/Mali); draw:n picks n random items per round */
+const WORLDS=[
+{name:"Mekaniks",sub:"Kapitalisasyon at pagbabantas",icon:"✒️",c:"#ff4d6d",d:"#c22448",levels:[
+ {id:"mek1",title:"Tama bang Malaki o Dapat ay Maliit?",type:"pick",how:"Piliin sa bawat panaklong ang wastong pagkakasulat ng salita.",items:[
+  {s:"Ang aking guro sa Filipino ay si {ginoong|*Ginoong} Cabahit."},
+  {s:"Masaya kaming nagdiwang ng {*Pasko|pasko} sa bahay ng aming {*lola|Lola} sa {calinog|*Calinog}, Iloilo {city|*City}."},
+  {s:"Nagpabili si Carla ng tubig na {absolute|*Absolute} para sa kanyang kapatid na nagkaroon ng sakit na {*amoeba|Amoeba}."},
+  {s:"Nagroad trip kami papuntang Aningalan, San {remigio|*Remigio}, Antique."},
+  {s:"Nakakatawa ang kuwentong binasa namin sa {filipino|*Filipino} na may pamagat na {*Si Juan Osong|si Juan Osong}."},
+  {s:"Ipinagdiriwang ng aking {*tito|Tito} ang kanyang {*kaarawan|Kaarawan} tuwing {*Pebrero 28|pebrero 28} kahit sa kanyang {*birth certificate|Birth Certificate} ay 29."},
+  {s:"Nagtitinda sina Jazzmer ng {Mansanas|*mansanas} at {Ubas|*ubas} sa {*Dalipe|dalipe}."},
+  {s:"{*Ang mga|Ang Mga} {*Adidas|adidas} na sapatos ay bentang-benta sa ukay-ukay kagabi."},
+  {s:"Naglalagay ng {Powder|*powder} sa kanyang mukha si Batong kahit na siya ay {Lalaki|*lalaki}."},
+  {s:"{*Acer|acer} ang binigay sa akin ng aking kuya na {Laptop|*laptop}."}]},
+ {id:"mek2",title:"Kapital Mo! Ayusin Mo!",type:"fix",how:"Pindutin ang bawat salitang mali ang laki ng unang titik para palitan ito. Kung tama na ang lahat, pindutin agad ang Suriin.",items:[
+  {s:"nadaanan kong masayang Naglalaro ang mga Bata sa purok Malipayon ng larong pinoy na luksong tinik.",a:"Nadaanan kong masayang naglalaro ang mga bata sa Purok Malipayon ng larong Pinoy na luksong tinik."},
+  {s:"Tumakbo kami sa Esplanade ng san pedro, san Jose, Antique kahapon.",a:"Tumakbo kami sa Esplanade ng San Pedro, San Jose, Antique kahapon."},
+  {s:"bumili kami ng sapatos kong nike sa Gaisano Grand Mall of antique.",a:"Bumili kami ng sapatos kong Nike sa Gaisano Grand Mall of Antique."},
+  {s:"linggo ang paboritong araw ni liza dahil pagkatapos ng magsimba ay kumakain silang pamilya sa robinson.",a:"Linggo ang paboritong araw ni Liza dahil pagkatapos ng magsimba ay kumakain silang pamilya sa Robinson."},
+  {s:"Ang aking alagang aso na si Mhailo ay maamo at matalino.",a:"Ang aking alagang aso na si Mhailo ay maamo at matalino."},
+  {s:"Mahilig siyang kumain ng adobo at sinigang.",a:"Mahilig siyang kumain ng adobo at sinigang."},
+  {s:"Nakakaaliw basahin at kapupulutan ng aral ang koridong ibong adarna.",a:"Nakakaaliw basahin at kapupulutan ng aral ang koridong Ibong Adarna."},
+  {s:"Ang disyembre 30, 1896 ay araw ng pagkamatay ni jose Rizal kung kaya Ipinagdiriwang natin ang rizal Day.",a:"Ang Disyembre 30, 1896 ay araw ng pagkamatay ni Jose Rizal kung kaya ipinagdiriwang natin ang Rizal Day."},
+  {s:"Ang el Niño ay nagdulot na naman ng matinding init sa buong bansa.",a:"Ang El Niño ay nagdulot na naman ng matinding init sa buong bansa."},
+  {s:"Ang mga mag-aaral ng ANS Night Secondary ay masisipag.",a:"Ang mga mag-aaral ng ANS Night Secondary ay masisipag."}]},
+ {id:"mek3",title:"BANTAStic Explorer!",type:"opt",o:BANTAS,how:"Anong bantas ang nakakulay sa pangungusap?",items:[
+  {s:"Kumain na ba kayo?",hl:"?",a:"Pananong"},
+  {s:"Wow! Ang ganda ng damit mo galing ukay-ukay.",hl:"!",a:"Pandamdam"},
+  {s:"Nagdala siya ng papel, lapis, notebook at bondpaper para sa kanyang mga mag-aaral.",hl:",",a:"Kuwit"},
+  {s:"“Maghahanda kaya si Nanay ng ispageti sa kaarawan ko?” ang tanong ni bunso sa akin.",hl:"“”",a:"Panipi"},
+  {s:"Hinihintay ni Jun-jun sa labas ng bahay ang kanyang ama sa kanyang pag-uwi.",hl:"-",a:"Gitling"},
+  {s:"Tumakbo siya nang mabilis. Naku! Muntik na siyang madapa.",hl:"!",a:"Pandamdam"},
+  {s:"Si Liza ay mabait, masipag at responsableng ate sa kanyang mga kapatid.",hl:",",a:"Kuwit"},
+  {s:"Ang saya ko!",hl:"!",a:"Pandamdam"},
+  {s:"Bakit ka lumiban sa klase kahapon?",hl:"?",a:"Pananong"},
+  {s:"Mag-aral ka nang mabuti upang maging matagumpay ka sa buhay.",hl:".",a:"Tuldok"}]}
+]},
+{name:"Estruktura",sub:"Ayos ng pangungusap, “nang” at “ng”, bahagi ng pananalita",icon:"🧱",c:"#1fae9f",d:"#0f7a70",levels:[
+ {id:"est1",title:"Karaniwan o Di-karaniwan?",type:"opt",fixed:true,o:["Karaniwan","Di-karaniwan"],how:"Tukuyin ang ayos ng pangungusap.",tip:"Karaniwan kapag nauuna ang panaguri. Di-karaniwan kapag nauuna ang simuno at may “ay”.",items:[
+  {s:"Si Mae ay nagluto ng adobo.",a:"Di-karaniwan"},
+  {s:"Lumipad ang malaking agila sa ibabaw ng bundok.",a:"Karaniwan"},
+  {s:"Ang matamis na mangga ay binili ni Marco.",a:"Di-karaniwan"},
+  {s:"Naglalaro ng bola ang mga bata sa parke.",a:"Karaniwan"},
+  {s:"Ang batang umiiyak ay nilapitan ng guro.",a:"Di-karaniwan"},
+  {s:"Bumili ng tinapay si Aling Rosa.",a:"Karaniwan"},
+  {s:"Si Angelo ay pumasa sa pagsusulit.",a:"Di-karaniwan"},
+  {s:"Ang masayang musika ay pinatugtog ng DJ.",a:"Di-karaniwan"},
+  {s:"Tumakbo si Arlene sa palaruan.",a:"Karaniwan"},
+  {s:"Ang kanyang ina ay nagtatrabaho sa ospital.",a:"Di-karaniwan"}]},
+ {id:"est2",title:"Ayusin Mo, Pangungusap Mo!",type:"order",how:"Buuin ang makabuluhang pangungusap. Pindutin ang mga salita ayon sa tamang ayos.",items:[
+  {a:["Umuulan nang malakas kahapon kaya kami nabasa.","Umuulan nang malakas kahapon kaya nabasa kami.","Umuulan kahapon nang malakas kaya kami nabasa.","Umuulan kahapon nang malakas kaya nabasa kami."]},
+  {a:["Bumili ng prutas sa palengke si kuya kahapon.","Bumili si kuya ng prutas sa palengke kahapon.","Bumili ng prutas si kuya sa palengke kahapon.","Bumili si kuya ng prutas kahapon sa palengke.","Bumili kahapon si kuya ng prutas sa palengke.","Bumili ng prutas si kuya kahapon sa palengke."]},
+  {a:["Ipinasa ni Cris ang kanyang proyekto kanina.","Ipinasa ni Cris kanina ang kanyang proyekto.","Ipinasa kanina ni Cris ang kanyang proyekto."]},
+  {a:["Naghahanap ng pagkain ang mga manok ni lola.","Naghahanap ang mga manok ni lola ng pagkain."]},
+  {a:["Naligo sa ilog kanina ang mga bata.","Naligo ang mga bata sa ilog kanina.","Naligo kanina sa ilog ang mga bata.","Naligo kanina ang mga bata sa ilog.","Naligo ang mga bata kanina sa ilog.","Naligo sa ilog ang mga bata kanina."]},
+  {a:["Naglakad kami sa tabi ng dagat kagabi.","Naglakad kami kagabi sa tabi ng dagat.","Kagabi naglakad kami sa tabi ng dagat."]},
+  {a:["Si Aries ay nawalan ng bag kahapon.","Si Aries ay nawalan kahapon ng bag.","Kahapon si Aries ay nawalan ng bag."]},
+  {a:["Tumulong ang mga mag-aaral sa paglilinis ng silid-aralan.","Tumulong sa paglilinis ng silid-aralan ang mga mag-aaral."]},
+  {a:["Si Carlo ay mabilis na tumakbo papunta sa tindahan."]},
+  {a:["Nagdala ng pagkain ang aking ina para sa amin.","Nagdala ang aking ina ng pagkain para sa amin.","Nagdala ng pagkain para sa amin ang aking ina.","Nagdala para sa amin ng pagkain ang aking ina."]}]},
+ {id:"est3",title:"“Nang” o “Ng”? Alamin Mo ang Tama!",type:"opt",fixed:true,o:["★ Tama","☾ Mali"],how:"Tama ba o mali ang gamit ng “nang” at “ng” sa pangungusap?",items:[
+  {s:"Tumakbo siya ng mabilis para hindi mahuli.",a:"☾ Mali",n:"Dapat ay “nang mabilis”. "+NANG},
+  {s:"Umiyak siya ng marinig ang balita.",a:"☾ Mali",n:"Dapat ay “nang marinig”. "+NANG},
+  {s:"Nang ulan ay bumuhos, nagsiligo ang mga bata.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong”."},
+  {s:"Binili ko ng dalawang tinapay ang aming mekaniko ng sasakyan.",a:"★ Tama",n:NG},
+  {s:"Nagdasal siya nang taimtim bago kumain.",a:"★ Tama",n:NANG},
+  {s:"Sumayaw siya ng buong giliw.",a:"☾ Mali",n:"Dapat ay “nang buong giliw”. "+NANG},
+  {s:"Nang umaga ay umalis na sila.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong”."},
+  {s:"Binasa niya nang may damdamin ang tula.",a:"★ Tama",n:NANG},
+  {s:"Agad siyang lumapit ng tinawag siya.",a:"☾ Mali",n:"Dapat ay “nang tinawag siya”. "+NANG},
+  {s:"Lumabas kami nang bahay para magpahangin sa labas.",a:"☾ Mali",n:"Dapat ay “ng bahay”. "+NG}]},
+ {id:"est4",title:"Saan ang Nang? Saan ang Ng?",type:"pick",how:"Piliin ang angkop na salita sa loob ng panaklong.",items:[
+  {s:"Nagsalita siya {*nang|ng} may kumpiyansa.",n:NANG},
+  {s:"Nagluto si ate {nang|*ng} masarap na mango float.",n:NG},
+  {s:"Umalis siya {*nang|ng} hindi nagpapaalam.",n:NANG},
+  {s:"Ang kuwaderno {nang|*ng} estudyante ay nawawala.",n:NG},
+  {s:"Lumipad ang ibon {*nang|ng} mataas.",n:NANG},
+  {s:"Tumulong siya {*nang|ng} walang hinihinging kapalit.",n:NANG},
+  {s:"Sumayaw siya {*nang|ng} mahinhin sa entablado.",n:NANG},
+  {s:"Pupunta kami {nang|*ng} Esplanade mamayang ika-5:00 {nang|*ng} hapon.",n:NG},
+  {s:"Pinagtimpla ako ng aking kuya {nang|*ng} mainit na tsokolate.",n:NG},
+  {s:"Nakipag-agawan siya sa mga bata {*nang|ng} makita niyang walang nakuha ang kanyang anak sa pabitin sa isang party.",n:NANG}]},
+ {id:"est5",title:"Kilos Ko, Alam Mo Ba?",type:"verb",how:"Pindutin ang pandiwa sa pangungusap, pagkatapos piliin ang aspekto nito.",items:[
+  {s:"Si Marco ay kumain ng tanghalian sa paaralan.",v:"kumain",a:"Perpektibo"},
+  {s:"Naglalakad ang mga bata patungong silid-aralan.",v:"Naglalakad",a:"Imperpektibo"},
+  {s:"Bukas ipapasa ni Aileen ang kanyang proyekto.",v:"ipapasa",a:"Kontemplatibo"},
+  {s:"Nagsalita ang punong guro tungkol sa disiplina.",v:"Nagsalita",a:"Perpektibo"},
+  {s:"Magluluto si Lola Saning ng tinolang manok mamaya.",v:"Magluluto",a:"Kontemplatibo"}]},
+ {id:"est6",title:"Gamitin si Pangatnig!",type:"opt",o:PANGATNIG,how:"Piliin ang pangatnig na bubuo sa pangungusap.",items:[
+  {s:"Gusto kong sumama sa inyo, ______ may kailangan akong tapusin.",a:["ngunit","pero"]},
+  {s:"Nag-aaral siya nang mabuti ______ makapasa sa pagsusulit.",a:"upang"},
+  {s:"Ikaw ba ay pupunta sa paaralan ______ mananatili sa bahay?",a:"o"},
+  {s:"Naghugas ng pinggan si Lagiee ______ nagwalis naman si Lory.",a:["habang","at"]},
+  {s:"Mahilig siya sa libro ______ hindi naman siya palabasa noon.",a:["pero","ngunit"]},
+  {s:"Lumabas kami ng bahay ______ walang tao sa loob.",a:["sapagkat","dahil"]},
+  {s:"Manonood kami ng sine mamaya ______ tapos na ang klase.",a:"kung"},
+  {s:"Lumikas ang mga tao ______ sa pagbaha.",a:"dahil"},
+  {s:"Mag-impake ka na ______ hindi ka maiwan.",a:["upang","kaya"]},
+  {s:"Mabait siya sa kanyang kapwa ______ matulungin pa.",a:"at"}]},
+ {id:"est7",title:"Piliin Mo Ako! Ang Hamon ni Panghalip",type:"pick",how:"Piliin ang tamang panghalip sa loob ng panaklong.",items:[
+  {s:"Si Charles ang nagwalis ng classroom, {ako|*siya} rin ang nag-ayos ng mga upuan."},
+  {s:"Lahat ng mag-aaral ay sumali sa sabayang pagbigkas kaya {kami|*sila} ay nagpakita ng magandang palabas."},
+  {s:"Pinuri {ako|*siya} ni Gng. Marfil dahil sa kanyang magandang proyekto."},
+  {s:"Si Maricel at Loyda ay magkakapitbahay, {*sila|tayo} din ay magkakaibigan mula pa noong bata."},
+  {s:"{*Ako|Siya} ay magsisimba mamaya kasama ko ang aking ate."},
+  {s:"Nagkita {sila|*kami} ni Liza sa palengke at nagulat ako sa kanyang pagyakap sa akin."},
+  {s:"Dadalaw {tayo|*sila} sa bahay ninyo mamaya, kasama nila ang kanilang lolo."},
+  {s:"Nagpunta si Mila sa silid-aklatan ng kapitolyo at humiram {*siya|sila} ng aklat na gagamitin niya sa kanyang research paper."},
+  {s:"Tinawag ni Nanay Mina si Art at Stephen at sinabing {siya|*sila} ay kakain na."},
+  {s:"Si Carla ang tinanong ko kung {tayo|*siya} ang nagsara ng pinto nang malakas."}]}
+]},
+{name:"Retorika",sub:"Kaisahan, diin at pagkakaugnay ng mga ideya",icon:"🎤",c:"#9b5de5",d:"#6a33b5",levels:[
+ {id:"ret1",title:"Sulatin Mo, Iugnay Mo!",type:"opt",stack:true,draw:10,how:"Piliin ang tamang sagot.",items:[
+  {s:"Ano ang ibig sabihin ng kaisahan sa isang sulatin?",o:["Lahat ng ideya ay magkaiba","Tumatalakay sa iisang pangunahing ideya","Walang koneksyon ang bawat talata","Pagsasama ng iba’t ibang paksa"],a:1},
+  {s:"Ano ang kahulugan ng cohesion sa pagsulat?",o:["Pag-uulit ng salita","Pagbibigay ng diin","Ang maayos na pag-uugnay ng mga pangungusap at talata","Paggamit ng balintiyak na tinig"],a:2},
+  {s:"Alin sa mga sumusunod ang nagpapakita ng cohesion?",o:["Paggamit ng malalalim na salita","Paggamit ng tambalang pangungusap","Panandang nagpapakita ng pag-uugnay","Paggamit ng balangkas"],a:2},
+  {s:"Bakit mahalaga ang kaisahan sa pagsulat?",o:["Upang magkaroon ng magagandang salita","Upang mahikayat ang mambabasa","Upang mahaba ang sulatin","Lahat ng nabanggit"],a:1,fixed:true},
+  {s:"Alin sa mga sumusunod ang hindi nagpapakita ng cohesion?",o:["Gumamit ng pang-ugnay","Gumamit ng paulit-ulit na salita","Gumamit ng mga panghalip","Gumamit ng transitional devices"],a:1},
+  {s:"Alin sa mga sumusunod ang tumutukoy sa lohikal na pagkakaugnay-ugnay ng mga ideya?",o:["Kaisahan","Diin","Cohesion","Retorika"],a:2},
+  {s:"Ano ang ibig sabihin ng pagbibigay-diin sa isang ideya?",o:["Paggamit ng liham","Bigyang-halaga ang mahalagang impormasyon","Paggamit ng balarila","Pagpapahaba ng sulatin"],a:1},
+  {s:"Paano mapapanatili ang kaisahan ng sulatin?",o:["Panatilihin ang pokus sa paksa","Iwasan ang mga walang kaugnayang ideya","Gumamit ng kaugnay na mga detalye","Lahat ng nabanggit"],a:3,fixed:true},
+  {s:"Alin sa sumusunod ang halimbawa ng kakulangan sa kaisahan?",o:["Si Maria ay nag-aral. Siya ay pumasa.","Ang tubig ay mahalaga sa katawan. Mahalaga rin ang pag-aaral.","Nagsimula si Ana sa palengke. Umuwi siyang masaya.","Mahalaga ang edukasyon. Ito ay susi sa tagumpay."],a:1},
+  {s:"Anong estratehiya ang makatutulong upang mapanatili ang cohesion sa sulatin?",o:["Gumamit ng tayutay","Gumamit ng tambalang salita","Manatili sa isang pangunahing ideya","Gumamit ng pangngalan"],a:2},
+  {s:"Alin sa mga sumusunod ang tamang paghahati ng isang talata?",o:["Kapag may bagong ideya o paksa.","Kapag mahaba na ang pangungusap.","Kapag wala nang espasyo sa papel.","Kapag wala ka ng maidadagdag na ideya."],a:0},
+  {s:"Ano ang tawag sa pangungusap na nagpapakilala ng pangunahing ideya ng talata?",o:["Pangunahing Pangungusap","Pangwakas na Pangungusap","Pantulong na Pangungusap","Paksang-aralin"],a:0},
+  {s:"Alin sa mga sumusunod ang maaring nilalaman ng katawan ng talata?",o:["Panimula","Suporta at Paliwanag","Buod","Wakas"],a:1},
+  {s:"Kailan dapat magsimula ng bagong talata?",o:["Kapag may bagong ideya o paksa","Kapag nauubos na ang pahina","Kapag walang maisulat","Magpakilala ng paksa"],a:0},
+  {s:"Ano ang layunin ng pangwakas na talata?",o:["Magbigay ng bagong ideya","Magbigay ng buod o kongklusyon","Magpakilala ng paksa","Magsimula ng pangungusap"],a:1}]},
+ {id:"ret2",title:"Hatiin ang Teksto ni Mark",type:"opt",stack:true,passage:TEKSTO_A,how:"Basahin ang teksto. Suriin ang kamalian sa paghahati ng pangungusap at sagutin ang tanong.",items:[
+  {s:"Alin ang tamang paghahati ng unang pangungusap?",o:["Mahilig si Mark sa sports. Tuwing hapon naglalaro siya. Ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports. Tuwing hapon, naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports tuwing hapon. Nag-iisang naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark. Sa sports tuwing hapon nag-iisang naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan."],a:1},
+  {s:"Ano ang tamang paghahati ng ikalawang pangungusap (“Minsan, sumasali rin siya...”)?",o:["Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan. Gusto niyang maging isang propesyunal na atleta balang araw. Kaya naman masipag siyang mag-ensayo.","Minsan sumasali rin siya. Sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman. Masipag siyang mag-ensayo.","Minsan, sumasali rin siya sa mga paligsahan. Sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw. Kaya naman masipag siyang mag-ensayo.","Minsan sumasali rin siya sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman. Masipag siyang mag-ensayo."],a:0},
+  {s:"Alin ang tamang paghahati ng ikatlong pangungusap (“Hindi lang siya magaling sa soccer...”)?",o:["Hindi lang siya magaling sa soccer. Kundi pati rin sa basketball. Gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer, kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling. Sa soccer kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer kundi. Pati rin sa basketball gustong-gusto niyang matuto ng. Iba’t ibang uri ng laro."],a:0},
+  {s:"Ano ang tamang paghahati ng talata upang magkaroon ito ng mas malinaw na daloy ng ideya?",o:["Hatiin sa tatlong taludtod ang isang saknong batay sa pagkakatugma ng mga salitang ginamit sa teksto.","Hatiin sa tatlong talata: (1) hilig ni Mark sa sports, (2) pagsali sa paligsahan at pangarap na maging atleta, (3) galing sa iba’t ibang laro.","Isulat ito bilang isang mahabang talata na walang paghahati upang mapanatili ang koneksyon ng mga ideya.","Hatiin ito sa bawat pangungusap upang hindi mahirapan ang mambabasa sa pangungusap."],a:1},
+  {s:"Bakit mahalaga ang tamang paghahati ng pangungusap sa isang talata?",o:["Upang mabasa ito ng malakas.","Upang magkaroon ng mas maraming pangungusap sa isang sanaysay.","Upang maputol ang mga ideya at gawing mas maikli ang teksto.","Upang mas madaling basahin at maunawaan ang mga ideya."],a:3}]}
+]}];
+
+/* ---------- Setup ---------- */
+const PESO=5, STORE="perya-ni-juan-v2", OLD_STORE="perya-ni-juan-v1", MIX_SIZE=10;
+WORLDS.forEach((w,wi)=>w.levels.forEach(l=>l.w=wi));
+const ALL=WORLDS.flatMap(w=>w.levels);
+const BYID=Object.fromEntries(ALL.map(l=>[l.id,l]));
+const POOL=ALL.flatMap(l=>l.items.map(it=>({l,it})));
+const size=l=>Math.min(l.draw||l.items.length,l.items.length);
+const MAXCASH=ALL.reduce((n,l)=>n+size(l)*PESO,0);
+const MAXSTARS=ALL.length*3;
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const AVATARS=["🧒","👧","👦","🧑‍🎓","👩‍🎓","🦸","🐱","🐶","🦊","🐼","🐸","🦁","🐵","🦉","😎","🤖","👾","🦄"];
+/* Difficulty levels: time per question (s, 0 = none), hints per round, lives (0 = unlimited), points per correct answer */
+const MODES={
+  easy:{key:"easy",name:"Madali",en:"Easy",icon:"🌱",c:"#22c55e",d:"#15803d",time:0,hints:2,lives:0,pts:10,desc:"Walang timer · 2 hint bawat round"},
+  avg:{key:"avg",name:"Katamtaman",en:"Average",icon:"⚡",c:"#f59e0b",d:"#b45309",time:30,hints:1,lives:0,pts:20,desc:"30 segundo bawat tanong · 1 hint"},
+  hard:{key:"hard",name:"Mahirap",en:"Hard",icon:"🔥",c:"#ef4444",d:"#b91c1c",time:15,hints:0,lives:3,pts:30,desc:"15 segundo · walang hint · 3 buhay lang"}
+};
+const MODE_KEYS=["easy","avg","hard"];
+/* longer questions get more time */
+const timeFor=(l,M)=>M.time?Math.round(M.time*(l.type==="order"||l.passage?2:(l.type==="fix"||l.stack)?1.5:1)):0;
+const app=document.getElementById("app");
+let cur=null,qTimer=null;
+
+/* ---------- Storage (offline, on this device) ---------- */
+let db=loadDB();
+function loadDB(){
+  try{const d=JSON.parse(localStorage.getItem(STORE)||"null");
+    if(d&&typeof d.players==="object"){Object.values(d.players).forEach(fixPlayer);return Object.assign({current:null,sound:true,music:true,seenPrelude:false,lastMode:"easy"},d)}}catch(e){}
+  return{players:{},current:null,sound:true,music:true,seenPrelude:false,lastMode:"easy"};
+}
+function persist(){try{localStorage.setItem(STORE,JSON.stringify(db))}catch(e){toast("Hindi ma-save ang progreso sa device na ito.","⚠️")}}
+function fixPlayer(p){
+  p.levels=p.levels||{};p.badges=p.badges||{};p.days=p.days||[];p.history=p.history||[];p.mix=p.mix||{};
+  p.points=p.points||0;
+  p.stats=Object.assign({games:0,correct:0,answered:0,bestStreak:0,perfects:0,hardDone:0,flash:false,mixBest:0,noHintPerfect:false,hintsUsed:0},p.stats||{});
+  p.avatar=p.avatar||AVATARS[0];p.section=p.section||"";
+  return p;
+}
+function me(){return db.players[db.current]||null}
+function today(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}
+function createPlayer(name,section,avatar){
+  const id="p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  const p=fixPlayer({id,name,section,avatar,created:Date.now(),lastPlayed:null});
+  // carry over progress saved by the first version of the game
+  if(!Object.keys(db.players).length){
+    try{const old=JSON.parse(localStorage.getItem(OLD_STORE)||"null");
+      if(old)Object.entries(old).forEach(([k,v])=>{if(BYID[k]&&v)p.levels[k]={best:Math.min(v.score|0,size(BYID[k])),stars:v.stars|0,plays:1,last:v.score|0,modes:{}}})}catch(e){}
+  }
+  db.players[id]=p;db.current=id;awardBadges(p,null);persist();return p;
+}
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+
+/* ---------- Scoring, levels, badges ---------- */
+function starsFor(score,total){const p=score/total;return p>=.9?3:p>=.7?2:p>=.5?1:0}
+function totals(p){let cash=0,stars=0,played=0;ALL.forEach(l=>{const r=p.levels[l.id];if(r){cash+=r.best*PESO;stars+=r.stars;played++}});return{cash,stars,played}}
+const need=n=>50*(n-1)*n;   // XP needed to reach level n: 0, 100, 300, 600, 1000...
+function levelOf(pts){let n=1;while(need(n+1)<=pts)n++;return n}
+function rank(lv){return lv>=12?"Alamat ng Perya":lv>=8?"Dalubhasa":lv>=5?"Bihasa":lv>=3?"Manlalaro":"Baguhan"}
+const worldDone=(p,wi,min)=>WORLDS[wi].levels.every(l=>(p.levels[l.id]||{stars:0}).stars>=min);
+const BADGES=[
+ {id:"una",icon:"🎟️",name:"Unang Ticket",desc:"Tapusin ang unang laro.",test:p=>p.stats.games>=1},
+ {id:"perpekto",icon:"💯",name:"Perpekto!",desc:"Makakuha ng perpektong iskor sa isang laro.",test:p=>p.stats.perfects>=1},
+ {id:"apoy5",icon:"🔥",name:"Mainit na Kamay",desc:"5 sunod-sunod na tamang sagot.",test:p=>p.stats.bestStreak>=5},
+ {id:"apoy10",icon:"☄️",name:"Di-mapigilan",desc:"10 sunod-sunod na tamang sagot.",test:p=>p.stats.bestStreak>=10},
+ {id:"kidlat",icon:"⚡",name:"Bilis Kidlat",desc:"Sumagot nang tama sa loob ng 3 segundo (may timer).",test:p=>!!p.stats.flash},
+ {id:"matapang",icon:"🛡️",name:"Matapang",desc:"Tapusin ang isang round sa Mahirap.",test:p=>p.stats.hardDone>=1},
+ {id:"walanghint",icon:"🧠",name:"Walang Hint",desc:"Perpektong iskor sa Katamtaman o Mahirap nang walang hint.",test:p=>!!p.stats.noHintPerfect},
+ {id:"halohalo",icon:"🎲",name:"Halo-Halo Master",desc:"8 pataas sa Random Mix.",test:p=>p.stats.mixBest>=8},
+ {id:"bumawi",icon:"📈",name:"Bumawi",desc:"Higitan ang dati mong pinakamataas na iskor sa isang booth.",test:(p,c)=>!!(c&&c.improved)},
+ {id:"mek",icon:"✒️",name:"Dalubhasa sa Mekaniks",desc:"2+ bituin sa lahat ng booth ng Mekaniks.",test:p=>worldDone(p,0,2)},
+ {id:"est",icon:"🧱",name:"Arkitekto ng Pangungusap",desc:"2+ bituin sa lahat ng booth ng Estruktura.",test:p=>worldDone(p,1,2)},
+ {id:"ret",icon:"🎤",name:"Retorikong Bihasa",desc:"2+ bituin sa lahat ng booth ng Retorika.",test:p=>worldDone(p,2,2)},
+ {id:"lakbay",icon:"🗺️",name:"Manlalakbay ng Perya",desc:"Malaro ang lahat ng booth kahit isang beses.",test:p=>ALL.every(l=>p.levels[l.id])},
+ {id:"level5",icon:"🚀",name:"Level 5",desc:"Umabot sa Level 5.",test:p=>levelOf(p.points)>=5},
+ {id:"bituin20",icon:"⭐",name:"Kolektor ng Bituin",desc:"Makaipon ng 20 bituin.",test:p=>totals(p).stars>=20},
+ {id:"kampeon",icon:"👑",name:"Kampeon ng Perya",desc:"Makuha ang lahat ng "+MAXSTARS+" na bituin.",test:p=>totals(p).stars>=MAXSTARS},
+ {id:"kapital",icon:"💰",name:"Buo na ang Kapital!",desc:"Maibalik ang buong ₱"+MAXCASH+" na kapital ni Juan.",test:p=>totals(p).cash>=MAXCASH},
+ {id:"masipag",icon:"🏃",name:"Masipag",desc:"Makapaglaro ng 10 beses.",test:p=>p.stats.games>=10},
+ {id:"tiyaga",icon:"📅",name:"Matiyaga",desc:"Maglaro sa 3 magkakaibang araw.",test:p=>p.days.length>=3}
+];
+function awardBadges(p,ctx){
+  return BADGES.filter(b=>!p.badges[b.id]&&b.test(p,ctx)).map(b=>{p.badges[b.id]=Date.now();return b});
+}
+
+/* ---------- Helpers ---------- */
+function h(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function el(tag,cls,...kids){const e=h(tag,cls);kids.forEach(k=>{if(k!=null&&k!==false)e.append(k)});return e}
+function btn(text,cls,fn,icon){const b=h("button","btn "+(cls||""));b.type="button";if(icon)b.append(h("span","ic",icon));b.append(h("span","lbl",text));
+  if(fn)b.onclick=e=>{SFX.tap();fn(e)};return b}
+function setLabel(b,text){const l=b.querySelector(".lbl");if(l)l.textContent=text;else b.textContent=text}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a}
+function norm(s){return s.toLowerCase().replace(/[.?!]+$/,"").replace(/\s+/g," ").trim()}
+function screen(cls){
+  clearInterval(qTimer);closeSheet();
+  if(typeof BGM!=="undefined")BGM.setLevel(cls==="play"?.45:1);
+  app.innerHTML="";const s=h("div","screen "+(cls||""));app.append(s);window.scrollTo(0,0);return s}
+function setWorld(node,w){node.style.setProperty("--wc",w.c);node.style.setProperty("--wd",w.d)}
+function setMode(node,M){node.style.setProperty("--mc",M.c)}
+function starRow(n,cls){const e=h("span",cls||"stars");e.setAttribute("aria-label",n+" sa 3 bituin");for(let k=0;k<3;k++)e.append(h("i",k<n?"on":null,"★"));return e}
+function track(frac,cls,from){const t=h("div","bar-track"),f=h("div","bar-fill "+(cls||""));t.append(f);
+  f.style.width=Math.round((from==null?0:from)*100)+"%";
+  requestAnimationFrame(()=>requestAnimationFrame(()=>f.style.width=Math.round(Math.min(1,frac)*100)+"%"));return t}
+function fmt(ts){try{return new Date(ts).toLocaleString("fil-PH",{month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"})}catch(e){return new Date(ts).toLocaleString()}}
+function logo(){return el("div","logo",h("span","l1","Perya"),h("span","l2","ni Juan"))}
+function toast(msg,icon){const t=el("div","toast",h("span","ti",icon||"✨"),h("span",null,msg));document.getElementById("toasts").append(t);
+  setTimeout(()=>{t.classList.add("out");setTimeout(()=>t.remove(),400)},3400)}
+function floatText(anchor,txt){const r=anchor.getBoundingClientRect(),f=h("div","floaty",txt);f.style.left=(r.left+r.width/2)+"px";f.style.top=(r.top-6)+"px";document.body.append(f);setTimeout(()=>f.remove(),1100)}
+function bump(node){node.classList.remove("bump");void node.offsetWidth;node.classList.add("bump")}
+function pageHead(title){return el("div","page-head",btn("Bumalik","ghost sm",()=>home(),"◂"),h("h1",null,title))}
+function xpInfo(pts){const lv=levelOf(pts),a=need(lv),b=need(lv+1);return{lv,into:pts-a,span:b-a,frac:(pts-a)/(b-a)}}
+
+/* ripple on every button press */
+document.addEventListener("pointerdown",e=>{
+  const b=e.target.closest(".btn,.o,.ticket,.mode,.mix-card");if(!b||b.disabled||RM)return;
+  const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height)*2.2,s=h("span","rip");
+  s.style.width=s.style.height=d+"px";s.style.left=(e.clientX-r.left-d/2)+"px";s.style.top=(e.clientY-r.top-d/2)+"px";
+  b.append(s);setTimeout(()=>s.remove(),650);
+});
+
+/* ---------- Sound (generated, works offline) ---------- */
+let actx=null;
+function tone(seq){
+  if(!db.sound)return;
+  try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();
+    const t0=actx.currentTime;
+    seq.forEach(([f,d,s=0,type="triangle",v=.14])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type;o.frequency.value=f;
+      g.gain.setValueAtTime(0,t0+s);g.gain.linearRampToValueAtTime(v,t0+s+.01);g.gain.exponentialRampToValueAtTime(.001,t0+s+d);
+      o.connect(g).connect(actx.destination);o.start(t0+s);o.stop(t0+s+d+.05)});
+  }catch(e){}
+}
+const SFX={
+  tap:()=>tone([[620,.05,0,"sine",.05]]),
+  ok:()=>tone([[660,.1],[880,.1,.09],[1320,.22,.18]]),
+  no:()=>tone([[220,.22,0,"sawtooth",.06],[165,.3,.14,"sawtooth",.06]]),
+  star:k=>tone([[880+k*220,.25,0,"sine",.12]]),
+  win:()=>tone([[523,.14],[659,.14,.14],[784,.14,.28],[1047,.45,.42]]),
+  badge:()=>tone([[988,.1,0,"sine"],[1319,.35,.1,"sine"]])
+};
+
+/* ---------- Background music ----------
+   Default: an original carnival waltz generated live with Web Audio (free, offline, no file needed).
+   Optional: put any royalty-free track named "bgm.mp3" beside this file and it will be used instead. */
+const midi=n=>{const m=n.match(/^([A-G])(#?)(\d)$/);return({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0))+(+m[3]+1)*12};
+const hz=n=>440*Math.pow(2,(midi(n)-69)/12);
+const CHORDS={C:["C3",["G3","C4","E4"]],G:["G2",["B3","D4","G4"]],G7:["G2",["B3","D4","F4"]],F:["F2",["A3","C4","F4"]],Am:["A2",["A3","C4","E4"]],Dm:["D3",["A3","D4","F4"]]};
+/* 32 bars of 3/4: [chord, [[note,beats],...]] */
+const SONG=[
+ ["C",[["G4",1],["C5",1],["E5",1]]],["C",[["G5",2],["E5",1]]],["G",[["F5",1],["D5",1],["B4",1]]],["G7",[["D5",3]]],
+ ["G7",[["G4",1],["B4",1],["D5",1]]],["G7",[["F5",2],["D5",1]]],["C",[["E5",1],["C5",1],["G4",1]]],["C",[["C5",3]]],
+ ["C",[["E5",1],["G5",1],["E5",1]]],["C",[["C6",2],["G5",1]]],["F",[["A5",1],["F5",1],["C5",1]]],["F",[["A5",2],["G5",1]]],
+ ["C",[["G5",1],["E5",1],["C5",1]]],["G",[["D5",1],["B4",1],["G4",1]]],["G7",[["D5",1],["F5",1],["B4",1]]],["C",[["C5",3]]],
+ ["Am",[["A4",1],["C5",1],["E5",1]]],["Am",[["A5",2],["E5",1]]],["Dm",[["F5",1],["D5",1],["A4",1]]],["Dm",[["D5",3]]],
+ ["G",[["B4",1],["D5",1],["G5",1]]],["G7",[["F5",2],["D5",1]]],["C",[["E5",1],["G5",1],["C6",1]]],["C",[["G5",3]]],
+ ["F",[["A5",1],["G5",1],["F5",1]]],["C",[["E5",1],["D5",1],["C5",1]]],["Dm",[["D5",1],["E5",1],["F5",1]]],["G7",[["G5",2],["F5",1]]],
+ ["C",[["E5",1],["C5",1],["G4",1]]],["G7",[["B4",1],["D5",1],["F5",1]]],["C",[["C5",2],["G4",1]]],["C",[["C5",3]]]
+];
+const BEAT=60/150;
+const BGM={
+  on:false,timer:null,bus:null,next:0,bar:0,level:1,
+  file:null,useFile:false,
+  init(){
+    try{const a=new Audio();a.loop=true;a.preload="auto";
+      a.addEventListener("canplay",()=>{this.useFile=true;if(this.on)this.switchToFile()},{once:true});
+      a.addEventListener("error",()=>{this.useFile=false},{once:true});
+      a.src="bgm.mp3";this.file=a}catch(e){}
+    const kick=()=>this.start();
+    addEventListener("pointerdown",kick);addEventListener("keydown",kick);
+    document.addEventListener("visibilitychange",()=>{if(!this.on)return;
+      if(document.hidden){if(this.useFile)this.file.pause();else if(actx)actx.suspend()}
+      else{if(this.useFile)this.file.play().catch(()=>{});else if(actx)actx.resume()}});
+  },
+  ctx(){actx=actx||new(window.AudioContext||window.webkitAudioContext)();if(actx.state==="suspended")actx.resume();return actx},
+  start(){
+    if(this.on||!db.music)return;
+    this.on=true;
+    if(this.useFile){this.file.volume=.35*this.level;this.file.play().catch(()=>{this.on=false});return}
+    try{const c=this.ctx();
+      this.bus=c.createGain();this.bus.gain.setValueAtTime(0,c.currentTime);this.bus.gain.linearRampToValueAtTime(this.level,c.currentTime+2);
+      const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;this.bus.connect(lp).connect(c.destination);
+      this.next=c.currentTime+.15;this.bar=0;
+      this.timer=setInterval(()=>this.tick(),120);this.tick();
+    }catch(e){this.on=false}
+  },
+  stop(){
+    if(!this.on)return;this.on=false;
+    if(this.useFile&&this.file&&!this.file.paused){this.file.pause();return}
+    clearInterval(this.timer);
+    const b=this.bus;if(b&&actx){b.gain.cancelScheduledValues(actx.currentTime);b.gain.setTargetAtTime(0,actx.currentTime,.25);setTimeout(()=>b.disconnect(),1800)}
+  },
+  switchToFile(){clearInterval(this.timer);if(this.bus)this.bus.disconnect();this.file.volume=.35*this.level;this.file.play().catch(()=>{})},
+  /* quieter while answering questions, fuller on menus */
+  setLevel(v){
+    this.level=v;
+    if(!this.on)return;
+    if(this.useFile){this.file.volume=.35*v;return}
+    if(this.bus&&actx){this.bus.gain.cancelScheduledValues(actx.currentTime);this.bus.gain.setTargetAtTime(v,actx.currentTime,.4)}
+  },
+  toggle(){db.music=!db.music;persist();if(db.music)this.start();else this.stop();musicBtn()},
+  voice(f,t,d,type,v,detune){
+    const c=actx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(detune)o.detune.value=detune;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setTargetAtTime(v*.6,t+.05,.08);g.gain.setTargetAtTime(0,t+d*.85,.05);
+    o.connect(g).connect(this.bus);o.start(t);o.stop(t+d+.3);
+  },
+  tick(){
+    while(this.next<actx.currentTime+.5){this.playBar(SONG[this.bar],this.next);this.next+=3*BEAT;this.bar=(this.bar+1)%SONG.length}
+  },
+  playBar([ch,mel],t){
+    const [bass,tri]=CHORDS[ch];
+    this.voice(hz(bass),t,BEAT*.9,"triangle",.11);                       // oom
+    [1,2].forEach(k=>tri.forEach(n=>this.voice(hz(n),t+k*BEAT,BEAT*.45,"triangle",.028)));  // pah pah
+    let at=t;
+    mel.forEach(([n,b])=>{const f=hz(n),d=b*BEAT*.92;
+      this.voice(f,at,d,"sine",.07);this.voice(f*2,at,d,"sine",.02,6);    // calliope-like organ pipe
+      at+=b*BEAT});
+  }
+};
+function musicBtn(){
+  let b=document.getElementById("musicBtn");
+  if(!b){b=h("button","music-fab");b.id="musicBtn";b.type="button";b.onclick=()=>{SFX.tap();BGM.toggle()};document.body.append(b)}
+  b.textContent=db.music?"🎵":"🔇";
+  b.classList.toggle("off",!db.music);
+  b.setAttribute("aria-label",db.music?"Patayin ang musika":"Buksan ang musika");
+  b.title=db.music?"Musika: bukas":"Musika: sarado";
+}
+
+/* ---------- Confetti ---------- */
+function confetti(){
+  if(RM)return;
+  const c=document.getElementById("fx"),x=c.getContext("2d"),dpr=window.devicePixelRatio||1;
+  const W=c.width=innerWidth*dpr,H=c.height=innerHeight*dpr;
+  const cols=["#ffc93c","#ff4d6d","#2ec4b6","#9b5de5","#f15bb5","#ffffff"];
+  const ps=Array.from({length:170},()=>({x:W/2+(Math.random()-.5)*W*.3,y:H*.38,vx:(Math.random()-.5)*18*dpr,vy:(-Math.random()*17-5)*dpr,
+    s:(5+Math.random()*6)*dpr,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[Math.random()*cols.length|0]}));
+  let t=0;
+  (function f(){x.clearRect(0,0,W,H);
+    ps.forEach(p=>{p.vy+=.42*dpr;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});
+    if(++t<200)requestAnimationFrame(f);else x.clearRect(0,0,W,H)})();
+}
+
+/* ---------- Prelude ---------- */
+function juan(x,y,happy,wave){
+  return `<g transform="translate(${x} ${y}) scale(1.7)">
+    <rect x="-9" y="-2" width="18" height="24" rx="7" fill="#ff4d6d"/>
+    <rect x="-8" y="19" width="6" height="14" rx="3" fill="#24174d"/><rect x="2" y="19" width="6" height="14" rx="3" fill="#24174d"/>
+    <line x1="-9" y1="2" x2="-15" y2="14" stroke="#f2c08f" stroke-width="5" stroke-linecap="round"/>
+    ${wave?`<g class="waving"><line x1="9" y1="2" x2="19" y2="-12" stroke="#f2c08f" stroke-width="5" stroke-linecap="round"/></g>`
+          :`<line x1="9" y1="2" x2="17" y2="-10" stroke="#f2c08f" stroke-width="5" stroke-linecap="round"/>`}
+    <circle cx="0" cy="-12" r="10" fill="#f2c08f"/>
+    <polygon points="-19,-15 0,-31 19,-15" fill="#d99a3a"/><line x1="-19" y1="-15" x2="19" y2="-15" stroke="#a86d1c" stroke-width="2"/>
+    <circle cx="-3.5" cy="-11" r="1.5" fill="#24174d"/><circle cx="3.5" cy="-11" r="1.5" fill="#24174d"/>
+    <path d="${happy?"M-4 -6 Q0 -2 4 -6":"M-4 -4 Q0 -7 4 -4"}" stroke="#24174d" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+  </g>`;
+}
+function art(kind){
+  const C=["#ff4d6d","#ffc93c","#2ec4b6","#f15bb5"];
+  const cab=Array.from({length:8},(_,k)=>{const a=k*Math.PI/4,x=(90+58*Math.cos(a)).toFixed(1),y=(92+58*Math.sin(a)).toFixed(1);
+    return `<line x1="90" y1="92" x2="${x}" y2="${y}" stroke="#ffffff50" stroke-width="2"/><circle cx="${x}" cy="${y}" r="8" fill="${C[k%4]}"/>`}).join("");
+  const lights=Array.from({length:9},(_,k)=>`<circle class="blink" style="animation-delay:${(k*.15).toFixed(2)}s" cx="${150+k*14}" cy="${(52+Math.sin(k/8*Math.PI)*12).toFixed(1)}" r="3.2" fill="${C[k%3]}"/>`).join("");
+  const sky=`<defs><pattern id="stripes" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#ff4d6d"/><rect x="10" width="10" height="10" fill="#fff8ea"/></pattern>
+      <radialGradient id="glow"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#fff3c400"/></radialGradient></defs>
+    <circle cx="322" cy="30" r="30" fill="url(#glow)" opacity=".5"/><circle cx="322" cy="30" r="13" fill="#fff3c4"/>
+    <rect y="170" width="360" height="30" fill="#140b3a"/>`;
+  const wheel=`<line x1="90" y1="92" x2="58" y2="170" stroke="#ffffff70" stroke-width="4"/><line x1="90" y1="92" x2="122" y2="170" stroke="#ffffff70" stroke-width="4"/>
+    <g class="wheel"><circle cx="90" cy="92" r="58" fill="none" stroke="#ffc93c" stroke-width="3"/><circle cx="90" cy="92" r="40" fill="none" stroke="#ffc93c55" stroke-width="2"/>${cab}</g>
+    <circle cx="90" cy="92" r="6" fill="#ffc93c"/>`;
+  const tent=`<polygon points="255,48 195,104 315,104" fill="url(#stripes)" stroke="#fff8ea" stroke-width="2"/>
+    <rect x="202" y="104" width="106" height="66" fill="url(#stripes)"/><path d="M238 170 L255 122 L272 170Z" fill="#24174d"/>
+    <line x1="255" y1="48" x2="255" y2="26" stroke="#fff" stroke-width="2"/><polygon class="flag" points="255,26 275,31 255,37" fill="#ffc93c"/>`;
+  let extra="";
+  if(kind==="open")extra=lights+tent;
+  if(kind==="wind"){
+    extra=tent+Array.from({length:7},(_,k)=>`<circle class="coinfly" style="animation-delay:${(k*.32).toFixed(2)}s" cx="${232+(k%3)*12}" cy="${130+(k%2)*14}" r="6" fill="#ffc93c" stroke="#cf9300" stroke-width="2"/>`).join("")
+      +[["A",160,60],["?",190,40],[",",140,140],["ng",300,140],["!",330,90],["b",170,120]].map(([t,x,y],k)=>`<text class="bob" style="animation-delay:${k*.2}s" x="${x}" y="${y}" font-family="Trebuchet MS,sans-serif" font-weight="800" font-size="18" fill="#fff8ea">${t}</text>`).join("")
+      +`<path d="M330 60 q-20 -8 -40 0 M330 75 q-25 -8 -55 0 M335 118 q-20 -6 -40 0" stroke="#ffffff70" stroke-width="2" fill="none" stroke-linecap="round"/>`
+      +juan(175,138,false,false);
+  }
+  if(kind==="booths"){
+    const B=[["M","#ff4d6d",180],["E","#1fae9f",245],["R","#9b5de5",310]];
+    extra=B.map(([t,c,x],k)=>`<g class="bob" style="animation-delay:${k*.25}s"><polygon points="${x},92 ${x-28},120 ${x+28},120" fill="${c}"/>
+      <rect x="${x-24}" y="120" width="48" height="50" fill="#fff8ea"/><rect x="${x-24}" y="120" width="48" height="8" fill="${c}"/>
+      <text x="${x}" y="158" text-anchor="middle" font-family="Trebuchet MS,sans-serif" font-weight="800" font-size="24" fill="${c}">${t}</text></g>`).join("");
+  }
+  if(kind==="juan"){
+    extra=lights+tent+juan(178,132,true,true)
+      +[[150,70],[205,62],[140,110],[215,105]].map(([x,y],k)=>`<path class="sparkle" style="animation-delay:${k*.3}s" d="M${x} ${y-7} L${x+2} ${y-2} L${x+7} ${y} L${x+2} ${y+2} L${x} ${y+7} L${x-2} ${y+2} L${x-7} ${y} L${x-2} ${y-2}Z" fill="#ffc93c"/>`).join("");
+  }
+  return `<svg viewBox="0 0 360 200" role="img" aria-label="Larawan ng perya">${sky}${wheel}${extra}</svg>`;
+}
+const SCENES=[
+ {who:"Tagapagsalaysay",t:"Tuwing gabi sa bayan ng San Jose, nagliliwanag ang Perya ni Juan. May ruweda, makukulay na ilaw, at masasayang booth para sa lahat.",art:"open"},
+ {who:"Tagapagsalaysay",t:"Pero isang gabi, umihip ang malakas na hangin! Nilipad ang mga barya ng kapital ni Juan, at nagulo pa ang mga salita, bantas at pangungusap sa bawat booth.",art:"wind"},
+ {who:"Juan",t:"Tatlong booth ang kailangang ayusin: Mekaniks, Estruktura, at Retorika. Bawat isa ay may hamon sa wikang Filipino. Hindi ko ito kaya nang mag-isa!",art:"booths"},
+ {who:"Juan",t:"Tulungan mo ako! Bawat tamang sagot ay ₱5 pabalik sa aking kapital. Mangolekta ng mga bituin at medalya. Handa ka na ba?",art:"juan"}
+];
+function prelude(after){
+  let i=0,typing=null;
+  const s=screen("prelude");
+  const stage=h("div","scene"),who=h("span","who-says"),txt=h("p"),dots=h("div","dots");
+  SCENES.forEach(()=>dots.append(h("i")));
+  const skip=btn("Laktawan","ghost sm",done),next=btn("Susunod ▸","lg",go);
+  s.append(logo(),stage,el("div","card scene-card",who,txt),el("div","scene-nav",dots,el("div","row",skip,next)));
+  function show(){
+    stage.innerHTML=art(SCENES[i].art);stage.classList.remove("in");void stage.offsetWidth;stage.classList.add("in");
+    [...dots.children].forEach((d,k)=>d.classList.toggle("on",k===i));
+    who.textContent=SCENES[i].who;
+    next.textContent=i===SCENES.length-1?"Tara na! 🎪":"Susunod ▸";
+    type(SCENES[i].t);
+  }
+  function type(str){
+    clearInterval(typing);txt.classList.remove("typing");
+    if(RM){txt.textContent=str;typing=null;return}
+    let k=0;txt.textContent="";txt.classList.add("typing");
+    typing=setInterval(()=>{k+=2;txt.textContent=str.slice(0,k);if(k>=str.length){clearInterval(typing);typing=null;txt.classList.remove("typing")}},24);
+  }
+  function go(){
+    if(typing){clearInterval(typing);typing=null;txt.classList.remove("typing");txt.textContent=SCENES[i].t;return}
+    if(i<SCENES.length-1){i++;show()}else done();
+  }
+  function done(){clearInterval(typing);db.seenPrelude=true;persist();after()}
+  show();next.focus();
+}
+
+/* ---------- Player select / register ---------- */
+function register(){
+  cur=null;
+  const s=screen("reg");
+  s.append(logo());
+  const list=Object.values(db.players).sort((a,b)=>(b.lastPlayed||b.created)-(a.lastPlayed||a.created));
+  if(me())s.prepend(el("div","page-head",btn("◂ Bumalik","ghost sm",()=>home())));
+  if(list.length){
+    const box=el("div","players",h("h3",null,"Ipagpatuloy ang laro"));
+    list.forEach(p=>{const t=totals(p);
+      const b=el("button","pl",h("span","pa",p.avatar),
+        el("span",null,h("b",null,p.name),h("small",null,"⭐ "+t.stars+"  ·  💰 ₱"+t.cash+"  ·  🏅 "+Object.keys(p.badges).length+(p.section?"  ·  "+p.section:""))),
+        h("span","go-ic","▸"));
+      b.type="button";b.onclick=()=>{SFX.tap();db.current=p.id;persist();home(true)};box.append(b)});
+    s.append(box);
+  }
+  const form=h("form","card form");
+  form.append(h("h2",null,list.length?"Bagong manlalaro":"Sino ang tutulong kay Juan?"),
+    h("p","muted","Dito itatabi ang iyong pangalan, iskor, bituin at medalya sa device na ito, kahit walang internet."));
+  const name=h("input","input");name.type="text";name.id="pname";name.maxLength=24;name.autocomplete="off";name.placeholder="Hal. Maria";
+  const sec=h("input","input");sec.type="text";sec.id="psec";sec.maxLength=30;sec.autocomplete="off";sec.placeholder="Hal. 7-Sampaguita";
+  const f1=el("label","field",h("span",null,"Pangalan"),name);f1.htmlFor="pname";
+  const f2=el("label","field",el("span",null,"Baitang at Seksiyon ",h("small",null,"(hindi kailangan)")),sec);f2.htmlFor="psec";
+  let av=AVATARS[Math.random()*AVATARS.length|0];
+  const grid=h("div","avatars");grid.setAttribute("role","radiogroup");grid.setAttribute("aria-label","Pumili ng avatar");
+  AVATARS.forEach(a=>{const b=h("button","av",a);b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",a===av?"true":"false");
+    b.onclick=()=>{SFX.tap();av=a;[...grid.children].forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"))};grid.append(b)});
+  const go=btn("Simulan ang Laro 🎪","lg");go.type="submit";
+  form.append(f1,f2,el("div","field",h("span",null,"Pumili ng avatar"),grid),go);
+  form.onsubmit=e=>{e.preventDefault();
+    const n=name.value.trim().replace(/\s+/g," ");
+    if(!n){name.focus();name.classList.remove("shake");void name.offsetWidth;name.classList.add("shake");SFX.no();return}
+    const same=Object.values(db.players).find(p=>p.name.toLowerCase()===n.toLowerCase());
+    if(same){db.current=same.id;persist();toast("May manlalaro nang “"+same.name+"”. Ipinagpatuloy ang kanyang laro.","👋");home();return}
+    SFX.ok();createPlayer(n,sec.value.trim(),av);home(false,true);
+  };
+  s.append(form);
+  if(!list.length)name.focus();
+}
+
+SFX.tick=()=>tone([[1100,.04,0,"square",.03]]);
+SFX.hint=()=>tone([[740,.08,0,"sine",.1],[988,.15,.08,"sine",.1]]);
+SFX.lvl=()=>tone([[523,.1],[784,.1,.1],[1047,.1,.2],[1568,.4,.3]]);
+SFX.over=()=>tone([[392,.2,0,"triangle"],[330,.2,.18,"triangle"],[262,.5,.36,"triangle"]]);
+
+/* ---------- Home ---------- */
+function home(welcome,isNew){
+  cur=null;
+  const p=me();if(!p)return register();
+  const s=screen("home"),t=totals(p),nb=Object.keys(p.badges).length,xp=xpInfo(p.points);
+  const ava=el("div","ava",p.avatar,h("span","lv","Lv "+xp.lv));
+  const prof=el("section","glass profile",
+    el("div","prof-top",ava,el("div","who",h("h1",null,p.name),el("p",null,h("span","rank",rank(xp.lv)),p.section||""))),
+    el("div","chips",
+      el("div","chip",h("b",null,"🏆 "+p.points),h("small",null,"Puntos")),
+      el("div","chip",h("b",null,"💰 ₱"+t.cash),h("small",null,"Kapital")),
+      el("div","chip",h("b",null,"⭐ "+t.stars+"/"+MAXSTARS),h("small",null,"Bituin")),
+      el("div","chip",h("b",null,"🏅 "+nb+"/"+BADGES.length),h("small",null,"Medalya"))),
+    el("div","meters",
+      el("div","meter",el("div","lab",h("span",null,"XP papuntang Lv "+(xp.lv+1)),h("span",null,xp.into+" / "+xp.span)),track(xp.frac,"xp")),
+      el("div","meter",el("div","lab",h("span",null,"Kapital ni Juan"),h("span",null,"₱"+t.cash+" / ₱"+MAXCASH)),track(t.cash/MAXCASH))));
+  const sndLabel=()=>db.sound?"Sound FX":"Sound FX off";
+  const snd=btn(sndLabel(),"ghost sm",()=>{db.sound=!db.sound;persist();setLabel(snd,sndLabel());snd.querySelector(".ic").textContent=db.sound?"🔊":"🔇"},db.sound?"🔊":"🔇");
+  const acts=el("nav","acts",
+    btn("Leaderboard","ghost sm",leaderboard,"🏆"),btn("Medalya","ghost sm",badgesScreen,"🏅"),btn("Aking Talaan","ghost sm",profileScreen,"📊"),
+    btn("Kuwento","ghost sm",()=>prelude(()=>home()),"📖"),snd,btn("Palitan","ghost sm",register,"👥"));
+  const mix=el("button","mix-card",h("span","dice","🎲"),
+    el("span",null,h("b",null,"Random Mix"),h("small",null,MIX_SIZE+" halo-halong tanong mula sa lahat ng booth. Iba-iba tuwing laro!"+(bestMixLine(p)?"  ·  "+bestMixLine(p):""))),
+    h("span","cta","Laro ▸"));
+  mix.type="button";mix.onclick=()=>{SFX.tap();modeSheet(null)};
+  s.append(prof,acts,mix,h("p","intro","Pumili ng booth at antas ng hirap: 🌱 Madali, ⚡ Katamtaman o 🔥 Mahirap. Mas mahirap, mas maraming puntos!"));
+  let delay=0;
+  WORLDS.forEach(w=>{
+    const sec=h("section","world");setWorld(sec,w);
+    const done=w.levels.filter(l=>(p.levels[l.id]||{stars:0}).stars>0).length;
+    sec.append(el("div","world-head",h("span","w-icon",w.icon),el("div",null,h("h2",null,w.name),h("p",null,w.sub)),h("span","w-prog",done+"/"+w.levels.length+" ✓")));
+    const grid=h("div","tickets");
+    w.levels.forEach((l,i)=>{
+      const r=p.levels[l.id],b=h("button","ticket");b.type="button";b.style.animationDelay=(delay+=.04)+"s";
+      const meta=size(l)+" tanong"+(r?"  ·  pinakamataas "+r.best+"/"+size(l)+"  ·  "+r.plays+"× nalaro":"  ·  bago!");
+      const pips=h("span","pips");
+      MODE_KEYS.forEach(k=>{const m=r&&r.modes&&r.modes[k],pp=h("i","pip"+(m&&m.stars>0?" on":""));pp.style.setProperty("--pc",MODES[k].c);pp.title=MODES[k].name+(m?": "+m.stars+" ★":"");pips.append(pp)});
+      b.append(h("div","stub",String(i+1)),el("div","tbody",h("b",null,l.title),h("span",null,meta),el("div","tfoot",starRow(r?r.stars:0),pips)));
+      if(r&&r.stars===3)b.append(h("span","check","✓"));
+      b.setAttribute("aria-label",l.title+". "+meta);
+      b.onclick=()=>{SFX.tap();modeSheet(l)};grid.append(b);
+    });
+    sec.append(grid);s.append(sec);
+  });
+  s.append(h("p","note","Ang progreso ay naka-save sa device na ito (offline). Gamitin ang “Aking Talaan” para gumawa ng backup. Ang mga sagot ay mungkahing susi at dapat tiyakin ng guro bago gamitin sa klase."));
+  if(isNew)toast("Maligayang pagdating, "+p.name+"! Pumili ng booth para magsimula.","🎪");
+  else if(welcome)toast("Maligayang pagbabalik, "+p.name+"!","👋");
+}
+function bestMixLine(p){const k=MODE_KEYS.filter(k=>p.mix[k]&&p.mix[k].plays);if(!k.length)return"";const m=p.mix[k[k.length-1]];return"Best: "+m.best+"/"+MIX_SIZE+" ("+MODES[k[k.length-1]].name+")"}
+
+/* ---------- Difficulty picker ---------- */
+function closeSheet(){const b=document.querySelector(".sheet-back");if(b)b.remove()}
+function modeSheet(l){
+  closeSheet();
+  const p=me(),back=h("div","sheet-back"),sh=h("div","card sheet");
+  sh.setAttribute("role","dialog");sh.setAttribute("aria-modal","true");sh.setAttribute("aria-label","Pumili ng antas ng hirap");
+  const x=btn("","paper sm x",closeSheet,"✕");x.setAttribute("aria-label","Isara");
+  sh.append(el("div","sheet-head",el("div",null,h("p","qlabel",l?WORLDS[l.w].icon+" "+WORLDS[l.w].name:"🎲 Random Mix"),h("h2",null,l?l.title:"Halo-halong Hamon"),
+    h("p","muted","Pumili ng antas ng hirap")),x));
+  if(l)setWorld(sh,WORLDS[l.w]);
+  let first=null;
+  MODE_KEYS.forEach(k=>{
+    const M=MODES[k],b=h("button","mode"+(db.lastMode===k?" last":""));b.type="button";setMode(b,M);
+    const rec=l?(p.levels[l.id]&&p.levels[l.id].modes||{})[k]:p.mix[k];
+    const best=el("span","m-best");
+    if(rec&&rec.plays){if(l)best.append(starRow(rec.stars));best.append(h("span",null,"Best: "+rec.best+"/"+(l?size(l):MIX_SIZE)+"  ·  🏆 "+rec.hi+" pts"))}
+    else best.append(h("span",null,"Hindi pa nalalaro"));
+    b.append(h("span","m-ic",M.icon),el("span","m-body",el("b",null,M.name,h("em",null,M.en)),h("small",null,M.desc+" · "+M.pts+" puntos bawat tama"),best),h("span","m-go","▸"));
+    if(db.lastMode===k)b.append(h("span","last-tag","Huling pinili"));
+    b.onclick=()=>{SFX.tap();closeSheet();start(l,k)};
+    sh.append(b);if(db.lastMode===k||!first)first=b;
+  });
+  back.append(sh);back.onclick=e=>{if(e.target===back)closeSheet()};
+  document.body.append(back);first.focus();
+}
+
+/* ---------- Play ---------- */
+function start(l,mode){
+  const M=MODES[mode]||MODES.easy;db.lastMode=M.key;persist();
+  const items=l?shuffle(l.items).slice(0,size(l)).map(it=>({l,it})):shuffle(POOL).slice(0,MIX_SIZE);
+  cur={l,mix:!l,mode:M.key,items,i:0,score:0,streak:0,maxStreak:0,earned:0,points:0,lives:M.lives,hints:M.hints,hintsUsed:0,missed:[]};
+  renderItem();
+}
+
+const PRAISE=["Tama!","Magaling!","Ang galing mo!","Swak!","Tumpak!","Husay!","Lodi!","Petmalu!"];
+const pickOne=a=>a[Math.random()*a.length|0];
+
+function renderItem(){
+  const e=cur.items[cur.i],l=e.l,it=e.it,n=cur.items.length,w=WORLDS[l.w],M=MODES[cur.mode],T=timeFor(l,M);
+  const s=screen("play");setWorld(s,w);setMode(s,M);
+  cur.usedHint=false;
+  const quit=btn("","ghost sm",()=>{
+    if(quit.classList.contains("arm")){home();return}
+    quit.classList.add("arm");setLabel(quit,"Umalis?");
+    setTimeout(()=>{if(quit.isConnected){quit.classList.remove("arm");setLabel(quit,"")}},2600)},"✕");
+  quit.setAttribute("aria-label","Umalis sa laro");
+  const pts=h("span","hud-chip pts","🏆 "+cur.points),streak=h("span","hud-chip"+(cur.streak>1?"":" off"),"🔥 "+cur.streak);
+  const lives=M.lives?h("span","hud-chip","❤️".repeat(cur.lives)+"🖤".repeat(M.lives-cur.lives)):null;
+  if(lives)lives.setAttribute("aria-label",cur.lives+" buhay");
+  s.append(el("div","bar",quit,track(cur.i/n,"lv",Math.max(0,cur.i-1)/n),h("span","count",(cur.i+1)+" / "+n)),
+    el("div","hud",h("span","tag",cur.mix?"🎲 Random Mix":w.icon+" "+w.name),h("span","tag mode-tag",M.icon+" "+M.name),pts,streak,lives),
+    h("h1","lvt",l.title));
+  if(cur.mix)s.append(h("p","from","mula sa "+w.icon+" "+w.name));
+  s.append(h("p","how",l.how+(l.tip?" "+l.tip:"")));
+  if(l.passage)s.append(h("p","passage",l.passage));
+  const stage=h("div","card stage");
+  const qhead=el("div","qhead",h("p","qlabel","Tanong "+(cur.i+1)));
+  let timer=null,fg=null,num=null;
+  if(T){timer=h("div","timer");timer.innerHTML='<svg viewBox="0 0 40 40" aria-hidden="true"><circle class="tr-bg" cx="20" cy="20" r="17"/><circle class="tr-fg" cx="20" cy="20" r="17" pathLength="100"/></svg>';
+    num=h("span",null,String(T));timer.append(num);fg=timer.querySelector(".tr-fg");timer.setAttribute("aria-label","Natitirang oras");qhead.append(timer)}
+  stage.append(qhead);s.append(stage);
+
+  const go=btn("Suriin","lg go",null,"✓");go.disabled=true;
+  const hint=M.hints?btn("Hint ("+cur.hints+")","violet",null,"💡"):null;
+  let api,answered=false;
+  const refresh=()=>{go.disabled=!api.ready();go.classList.toggle("ready",!go.disabled&&!answered)};
+  api=TYPES[l.type](it,l,stage,refresh);
+  if(hint){
+    const can=()=>cur.hints>0&&!!api.hint&&!answered;
+    hint.disabled=!can();if(!api.hint)hint.title="Walang hint para sa ganitong tanong";
+    hint.onclick=()=>{if(!can())return;if(api.hint()){cur.hints--;cur.hintsUsed++;cur.usedHint=true;me().stats.hintsUsed++;SFX.hint();setLabel(hint,"Hint ("+cur.hints+")");hint.disabled=!can();refresh()}};
+  }
+  s.append(el("div","actions",h("span","kbd-tip",l.type==="opt"?"⌨️ Pindutin ang 1–"+Math.min(9,(it.o||l.o).length)+" para pumili, Enter para suriin":"⌨️ Enter para suriin"),hint,go));
+  refresh();
+
+  const t0=performance.now();
+  if(T){let lastSec=T;
+    qTimer=setInterval(()=>{
+      const left=Math.max(0,T-(performance.now()-t0)/1000),sec=Math.ceil(left);
+      fg.style.strokeDashoffset=String(100*(1-left/T));num.textContent=String(sec);
+      timer.classList.toggle("low",left<=5);
+      if(sec!==lastSec){lastSec=sec;if(sec<=5&&sec>0)SFX.tick()}
+      if(left<=0)submit(true);
+    },100)}
+
+  function submit(timeout){
+    if(answered)return;answered=true;clearInterval(qTimer);
+    const r=api.check(),ok=r.ok&&!timeout,p=me(),elapsed=(performance.now()-t0)/1000;
+    stage.querySelectorAll("button").forEach(b=>b.disabled=true);if(hint)hint.disabled=true;go.classList.remove("ready");
+    p.stats.answered++;
+    let gained=0,bonus=0;
+    if(ok){
+      cur.score++;cur.streak++;cur.maxStreak=Math.max(cur.maxStreak,cur.streak);cur.earned+=PESO;
+      gained=cur.usedHint?Math.round(M.pts/2):M.pts;
+      if(T)bonus+=Math.ceil(Math.max(0,T-elapsed)/T*10);
+      if(cur.streak>=3)bonus+=5;
+      gained+=bonus;cur.points+=gained;
+      p.stats.correct++;p.stats.bestStreak=Math.max(p.stats.bestStreak,cur.streak);
+      if(T&&elapsed<=3)p.stats.flash=true;
+      SFX.ok();floatText(pts,"+"+gained);pts.textContent="🏆 "+cur.points;bump(pts);
+      streak.textContent="🔥 "+cur.streak;streak.classList.toggle("off",cur.streak<2);if(cur.streak>1)bump(streak);
+    }else{
+      cur.streak=0;cur.missed.push({q:r.q,right:r.right});
+      if(M.lives){cur.lives--;lives.textContent="❤️".repeat(cur.lives)+"🖤".repeat(M.lives-cur.lives);bump(lives)}
+      SFX.no();stage.classList.remove("shake");void stage.offsetWidth;stage.classList.add("shake");
+      streak.textContent="🔥 0";streak.classList.add("off");
+    }
+    persist();
+    const over=M.lives&&cur.lives<=0;
+    const fb=h("div","fb "+(ok?"ok":"no"));fb.setAttribute("role","status");
+    const body=el("div",null,h("b",null,ok?pickOne(PRAISE)+" +"+gained+" puntos":timeout?"Naubos ang oras!":"Hindi pa tama."));
+    if(ok&&(bonus||cur.usedHint))body.append(h("p",null,[bonus?"Kasama ang +"+bonus+" bonus"+(T?" sa bilis":"")+(cur.streak>=3?" at streak":""):"",cur.usedHint?"Kalahating puntos dahil gumamit ng hint":""].filter(Boolean).join(" · ")+"."));
+    if(!ok)body.append(h("p",null,"Tamang sagot: "+r.right));
+    if(it.n&&!ok)body.append(h("p",null,it.n));
+    if(over)body.append(h("p",null,"💔 Ubos na ang iyong buhay!"));
+    fb.append(h("span","fi",ok?(cur.streak>=3?"🔥":"🎉"):timeout?"⏰":"💡"),body);
+    stage.append(fb);
+    const last=cur.i===n-1||over;
+    go.disabled=false;setLabel(go,last?"Tingnan ang Resulta":"Susunod");go.querySelector(".ic").textContent=last?"🏁":"▸";
+    go.onclick=()=>{SFX.tap();if(last)finish(over);else{cur.i++;renderItem()}};
+    go.focus({preventScroll:true});fb.scrollIntoView({behavior:RM?"auto":"smooth",block:"nearest"});
+  }
+  go.onclick=()=>submit(false);
+}
+
+/* keyboard: 1-9 / A-G choose an option, Enter checks or continues, Esc closes the picker */
+addEventListener("keydown",e=>{
+  if(document.querySelector(".sheet-back")){if(e.key==="Escape")closeSheet();return}
+  if(!cur||!document.querySelector(".screen.play")||e.target.tagName==="INPUT"||e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.key==="Enter"&&!(document.activeElement instanceof HTMLButtonElement)){const g=document.querySelector(".go");if(g&&!g.disabled){e.preventDefault();g.click()}return}
+  const opts=[...document.querySelectorAll(".stage .opts.kb .o")];if(!opts.length)return;
+  let i=-1;if(/^[1-9]$/.test(e.key))i=+e.key-1;else if(/^[a-g]$/i.test(e.key)&&document.querySelector(".opts.kb.stack"))i=e.key.toLowerCase().charCodeAt(0)-97;
+  if(i>=0&&opts[i]&&!opts[i].disabled){e.preventDefault();opts[i].click()}
+});
+
+const TYPES={
+  /* choose one option in each parenthesis (choices shuffled) */
+  pick(it,l,stage,refresh){
+    const parts=it.s.split(/\{([^}]*)\}/),p=h("p","sent"),slots=[];
+    parts.forEach((t,k)=>{
+      if(k%2===0){p.append(t);return}
+      const raw=t.split("|"),clean=raw.map(o=>o.replace(/^\*/,"")),correct=clean[raw.findIndex(o=>o[0]==="*")];
+      const order=shuffle(clean),slot={ci:order.indexOf(correct),clean:order,correct,sel:-1,btns:[]},g=h("span","slot");
+      order.forEach((o,j)=>{const b=h("button","o",o);b.type="button";b.setAttribute("aria-pressed","false");
+        b.onclick=()=>{SFX.tap();choose(slot,j)};slot.btns.push(b);g.append(b)});
+      slots.push(slot);p.append(g);
+    });
+    function choose(slot,j){slot.sel=j;slot.btns.forEach((x,m)=>x.setAttribute("aria-pressed",m===j?"true":"false"));refresh()}
+    stage.append(p);
+    const right=parts.map((t,k)=>k%2?slots[(k-1)/2].correct:t).join("");
+    const q=it.s.replace(/\{([^}]*)\}/g,(m,x)=>"("+x.replace(/\*/g,"").split("|").join(" / ")+")");
+    return{ready:()=>slots.every(s=>s.sel>=0),
+      hint(){const s=slots.find(s=>s.sel!==s.ci);if(!s){toast("Tama na ang lahat ng napili mo!","👍");return false}
+        choose(s,s.ci);s.btns[s.ci].classList.add("hinted");return true},
+      check(){let ok=true;
+        slots.forEach(s=>{s.btns.forEach(b=>b.setAttribute("aria-pressed","false"));s.btns[s.ci].classList.add("right");if(s.sel!==s.ci){ok=false;if(s.sel>=0)s.btns[s.sel].classList.add("wrong")}});
+        return{ok,right,q}}};
+  },
+  /* tap words to flip the case of the first letter */
+  fix(it,l,stage,refresh){
+    const orig=it.s.split(" "),target=it.a.split(" "),state=orig.slice(),btns=[],p=h("p","sent");
+    const flip=w=>{const m=w.match(/[A-Za-zÑñ]/);if(!m)return w;const i=m.index,c=w[i];return w.slice(0,i)+(c===c.toUpperCase()?c.toLowerCase():c.toUpperCase())+w.slice(i+1)};
+    orig.forEach((w,k)=>{const b=h("button","w",w);b.type="button";
+      b.onclick=()=>{SFX.tap();state[k]=flip(state[k]);b.textContent=state[k];b.classList.toggle("changed",state[k]!==orig[k])};
+      btns.push(b);p.append(b," ")});
+    stage.append(p);
+    return{ready:()=>true,
+      hint(){const k=state.findIndex((w,k)=>w!==target[k]);
+        if(k<0){toast("Mukhang tama na ang lahat. Pindutin ang Suriin!","👍");return false}
+        const b=btns[k];b.classList.remove("hinted");void b.offsetWidth;b.classList.add("hinted");return true},
+      check(){
+        btns.forEach((b,k)=>{b.classList.remove("changed","hinted");
+          if(state[k]!==target[k])b.classList.add("wrong");else if(orig[k]!==target[k])b.classList.add("right")});
+        const ok=state.join(" ")===it.a;
+        return{ok,right:it.a===it.s?it.a+" (tama na ang pagkakasulat)":it.a,q:it.s}}};
+  },
+  /* pick one option from a list; covers classify, true or false, fill in the blank, multiple choice */
+  opt(it,l,stage,refresh){
+    const base=it.o||l.o,ans=typeof it.a==="number"?[base[it.a]]:[].concat(it.a);
+    const opts=(l.fixed||it.fixed)?base.slice():shuffle(base);
+    const p=h("p","sent"+(l.stack?" plain":""));
+    if(it.hl){[...it.s].forEach(c=>{if(it.hl.includes(c))p.append(h("mark",null,c));else p.append(c)})}else p.textContent=it.s;
+    const box=h("div","opts kb"+(l.stack?" stack":"")),btns=[];let sel=-1;
+    opts.forEach((o,j)=>{const b=h("button","o");b.type="button";b.setAttribute("aria-pressed","false");
+      if(l.stack)b.append(h("span","k","ABCDEFG"[j]),h("span",null,o));else{if(j<9)b.append(h("span","kc",String(j+1)));b.append(o)}
+      b.onclick=()=>{SFX.tap();sel=j;btns.forEach((x,m)=>x.setAttribute("aria-pressed",m===j?"true":"false"));refresh()};
+      btns.push(b);box.append(b)});
+    stage.append(p,box);
+    const api={ready:()=>sel>=0,check(){const ok=sel>=0&&ans.includes(opts[sel]);
+      btns.forEach((b,j)=>{b.setAttribute("aria-pressed","false");if(ans.includes(opts[j])&&(ok?j===sel:true))b.classList.add("right")});
+      if(!ok&&sel>=0)btns[sel].classList.add("wrong");
+      return{ok,right:ans.join(" o "),q:it.s}}};
+    // 50/50-style hint: remove some wrong choices (not offered for two-choice questions)
+    if(opts.length>2)api.hint=()=>{
+      const wrong=shuffle(opts.map((o,j)=>j).filter(j=>!ans.includes(opts[j])&&!btns[j].classList.contains("gone")));
+      const remove=Math.min(wrong.length-1,Math.ceil(opts.length/2)-1);if(remove<1){toast("Wala nang maaalis na pagpipilian.","🤔");return false}
+      wrong.slice(0,remove).forEach(j=>{btns[j].classList.add("gone");btns[j].disabled=true;if(sel===j){sel=-1;btns[j].setAttribute("aria-pressed","false")}});
+      return true};
+    return api;
+  },
+  /* arrange word tiles into a sentence */
+  order(it,l,stage,refresh){
+    const words=it.a[0].replace(/[.?!]+$/,"").split(" ");
+    words[0]=words[0].toLowerCase();
+    let idx=words.map((_,i)=>i);
+    do{idx=shuffle(idx)}while(idx.length>1&&idx.every((v,i)=>v===i));
+    const tray=h("div","tray"),pool=h("div","opts"),picked=[];
+    const toggle=b=>{const at=picked.indexOf(b);if(at>=0){picked.splice(at,1);pool.append(b)}else{picked.push(b);tray.append(b)}refresh()};
+    idx.forEach(i=>{const b=h("button","o",words[i]);b.type="button";b.onclick=()=>{SFX.tap();toggle(b)};pool.append(b)});
+    stage.append(h("p","label","Ang iyong pangungusap"),tray,h("p","label","Mga salita"),pool);
+    const text=b=>b.firstChild?b.firstChild.textContent:b.textContent;
+    return{ready:()=>picked.length===words.length,
+      hint(){ // put back every tile, then place the correct first word
+        picked.slice().forEach(b=>toggle(b));
+        const b=[...pool.children].find(x=>text(x)===words[0]);if(!b)return false;
+        toggle(b);b.classList.add("hinted");b.disabled=false;return true},
+      check(){
+        const mine=norm(picked.map(text).join(" "));
+        const ok=it.a.some(a=>norm(a)===mine);
+        picked.forEach(b=>b.classList.add(ok?"right":"wrong"));
+        return{ok,right:it.a[0],q:words.slice().sort().join(" / ")}}};
+  },
+  /* tap the verb, then choose its aspect */
+  verb(it,l,stage,refresh){
+    const p=h("p","sent"),wb=[];let wsel=-1,asel=-1;
+    const bare=w=>w.replace(/[.,?!]/g,"");
+    const pickW=k=>{wsel=k;wb.forEach((x,m)=>x.setAttribute("aria-pressed",m===k?"true":"false"));refresh()};
+    it.s.split(" ").forEach((w,k)=>{const b=h("button","w",w);b.type="button";b.setAttribute("aria-pressed","false");
+      b.onclick=()=>{SFX.tap();pickW(k)};wb.push(b);p.append(b," ")});
+    const box=h("div","opts kb"),ab=[];
+    ASPEKTO.forEach((o,j)=>{const b=h("button","o");b.type="button";b.setAttribute("aria-pressed","false");b.append(h("span","kc",String(j+1)),o);
+      b.onclick=()=>{SFX.tap();asel=j;ab.forEach((x,m)=>x.setAttribute("aria-pressed",m===j?"true":"false"));refresh()};
+      ab.push(b);box.append(b)});
+    stage.append(h("p","label","1. Pindutin ang pandiwa"),p,h("p","label","2. Piliin ang aspekto"),box);
+    const vi=()=>wb.findIndex(b=>bare(b.textContent)===it.v);
+    return{ready:()=>wsel>=0&&asel>=0,
+      hint(){const k=vi();if(wsel===k){toast("Tama na ang napili mong pandiwa!","👍");return false}pickW(k);wb[k].classList.add("hinted");return true},
+      check(){
+        const v=vi(),ai=ASPEKTO.indexOf(it.a);
+        wb.forEach(b=>b.setAttribute("aria-pressed","false"));ab.forEach(b=>b.setAttribute("aria-pressed","false"));
+        wb[v].classList.add("right");if(wsel>=0&&wsel!==v)wb[wsel].classList.add("wrong");
+        ab[ai].classList.add("right");if(asel>=0&&asel!==ai)ab[asel].classList.add("wrong");
+        return{ok:wsel===v&&asel===ai,right:"“"+it.v+"” ay "+it.a,q:it.s}}};
+  }
+};
+
+/* ---------- Result ---------- */
+function finish(over){
+  clearInterval(qTimer);
+  const p=me(),l=cur.l,M=MODES[cur.mode],n=cur.items.length,st=starsFor(cur.score,n);
+  const lvBefore=levelOf(p.points);
+  p.points+=cur.points;
+  p.stats.games++;
+  if(cur.score===n){p.stats.perfects++;if(cur.mode!=="easy"&&!cur.hintsUsed)p.stats.noHintPerfect=true}
+  if(cur.mode==="hard"&&!over)p.stats.hardDone++;
+  const d=today();if(!p.days.includes(d))p.days.push(d);
+  p.lastPlayed=Date.now();
+  p.history.unshift({id:cur.mix?"mix":l.id,mode:cur.mode,score:cur.score,n,stars:st,pts:cur.points,at:Date.now()});p.history=p.history.slice(0,50);
+  let gain=0,improved=false,record=false;
+  if(cur.mix){
+    const m=p.mix[cur.mode]||{best:0,hi:0,plays:0};
+    record=m.plays>0&&cur.points>m.hi;
+    m.plays++;m.best=Math.max(m.best,cur.score);m.hi=Math.max(m.hi,cur.points);p.mix[cur.mode]=m;
+    p.stats.mixBest=Math.max(p.stats.mixBest,cur.score);
+  }else{
+    const rec=p.levels[l.id]||{best:0,stars:0,plays:0};rec.modes=rec.modes||{};
+    const mm=rec.modes[cur.mode]||{best:0,stars:0,hi:0,plays:0};
+    gain=Math.max(0,cur.score-rec.best)*PESO;
+    improved=rec.plays>0&&cur.score>rec.best;
+    record=mm.plays>0&&cur.points>mm.hi;
+    rec.plays++;rec.last=cur.score;rec.lastAt=Date.now();rec.best=Math.max(rec.best,cur.score);rec.stars=Math.max(rec.stars,st);
+    mm.plays++;mm.best=Math.max(mm.best,cur.score);mm.stars=Math.max(mm.stars,st);mm.hi=Math.max(mm.hi,cur.points);
+    rec.modes[cur.mode]=mm;p.levels[l.id]=rec;
+  }
+  const fresh=awardBadges(p,{improved});
+  const lvAfter=levelOf(p.points);
+  persist();
+
+  const s=screen("result-screen");const w=l?WORLDS[l.w]:null;if(w)setWorld(s,w);setMode(s,M);
+  const card=h("div","card result");
+  const stars=h("div","bigstars");stars.setAttribute("aria-label",st+" sa 3 bituin");
+  for(let k=0;k<3;k++){const i=h("i",k<st?"on":null,"★");i.style.animationDelay=(.25+k*.35)+"s";stars.append(i)}
+  const big=h("div","big","0 / "+n);
+  card.append(el("div","hud",h("span","tag",cur.mix?"🎲 Random Mix":w.icon+" "+w.name),h("span","tag mode-tag",M.icon+" "+M.name)),
+    h("h1",null,cur.mix?"Halo-halong Hamon":l.title),stars,big);
+  const rb=h("div","ribbons");
+  if(over)rb.append(h("div","ribbon dark","💔 Game Over"));
+  if(record)rb.append(h("div","ribbon","🎉 Bagong Record!"));
+  if(lvAfter>lvBefore)rb.append(h("div","ribbon violet","🚀 Level Up! Lv "+lvAfter));
+  if(rb.children.length)card.append(rb);
+  card.append(h("p","muted",over?"Naubos ang buhay mo bago matapos. Subukan muli, kaya mo ’yan!":st===3?"Napakahusay! Ikaw ang bida ng perya!":st===2?"Mahusay! Kaunting ensayo pa para sa ikatlong bituin.":st===1?"Ayos lang. Subukan muli para sa mas mataas na marka.":"Kailangan pa ng ensayo. Balikan ang mga tamang sagot sa ibaba."),
+    el("div","pills",h("span","pill","🏆 +"+cur.points+" puntos"),cur.mix?null:h("span","pill","💰 +₱"+gain+" sa kapital"),
+      h("span","pill","🔥 Streak: "+cur.maxStreak),M.hints?h("span","pill","💡 Hint na ginamit: "+cur.hintsUsed):null));
+  if(fresh.length){
+    const nb=el("div","newb",h("h3",null,"🏅 Bagong Medalya!"));
+    const g=h("div","badges");fresh.forEach(b=>g.append(badgeCard(b,true,true)));nb.append(g);card.append(nb);
+  }
+  const again=btn("Ulitin","red",()=>start(l,cur.mode),"↻");
+  const other=btn("Ibang Hirap","violet",()=>modeSheet(l),"🎚️");
+  const next=l?ALL[ALL.indexOf(l)+1]:null;
+  card.append(el("div","row",again,other,btn("Mga Booth","",()=>home(),"🎪"),next?btn("Susunod na Booth","teal",()=>modeSheet(next),"▸"):null));
+  if(cur.missed.length){
+    const m=el("div","missed",h("h3",null,"Balikan ang mga ito"));
+    cur.missed.forEach(x=>{const d=h("div",null,x.q);d.append(h("em",null,"✓ "+x.right));m.append(d)});
+    card.append(m);
+  }
+  s.append(card);
+
+  // count-up, star chimes, confetti, badge and level toasts
+  if(RM)big.textContent=cur.score+" / "+n;
+  else{const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/800);big.textContent=Math.round(cur.score*k)+" / "+n;if(k<1)requestAnimationFrame(f)})(t0)}
+  if(over)setTimeout(SFX.over,200);
+  for(let k=0;k<st;k++)setTimeout(()=>SFX.star(k),250+k*350);
+  if(st>=2||lvAfter>lvBefore)setTimeout(()=>{confetti();SFX.win()},250+st*350);
+  let dl=1600;
+  if(lvAfter>lvBefore){setTimeout(()=>{toast("Level Up! Ikaw ay Lv "+lvAfter+" na: "+rank(lvAfter),"🚀");SFX.lvl()},dl);dl+=700}
+  fresh.forEach((b,k)=>setTimeout(()=>{toast("Bagong medalya: "+b.name,b.icon);SFX.badge()},dl+k*700));
+}
+
+/* ---------- Badges ---------- */
+function badgeCard(b,got,isFresh){
+  const c=el("div","badge"+(got?"":" locked")+(isFresh?" fresh":""),h("div","bi",got?b.icon:"🔒"),h("b",null,b.name),h("small",null,b.desc));
+  const p=me();if(got&&p&&p.badges[b.id])c.append(h("span","when","Nakuha: "+fmt(p.badges[b.id])));
+  return c;
+}
+function badgesScreen(){
+  const p=me(),s=screen("badges-screen");
+  const n=Object.keys(p.badges).length;
+  s.append(pageHead("Mga Medalya"),
+    el("div","glass",el("div","meter",el("div","lab",h("span",null,"Nakolektang medalya"),h("span",null,n+" / "+BADGES.length)),track(n/BADGES.length))));
+  const g=h("div","badges");
+  BADGES.forEach((b,k)=>{const c=badgeCard(b,!!p.badges[b.id]);c.style.animationDelay=(k*.04)+"s";g.append(c)});
+  s.append(g);
+}
+
+/* ---------- Leaderboard (players on this device) ---------- */
+function leaderboard(){
+  const s=screen("lb-screen");
+  s.append(pageHead("Leaderboard"));
+  const list=Object.values(db.players).map(p=>({p,t:totals(p)})).sort((a,b)=>b.p.points-a.p.points||b.t.stars-a.t.stars);
+  const pod=h("div","podium"),cols=["#c0c7d6","#ffc93c","#d98b4a"];
+  [1,0,2].forEach(i=>{const e=list[i],d=h("div","pod p"+(i+1)+(e?"":" empty"));d.style.setProperty("--pc",cols[i===0?1:i===1?0:2]);d.style.animationDelay=(i*.12)+"s";
+    if(e)d.append(h("div","pa",e.p.avatar),h("b",null,e.p.name),h("small",null,"🏆 "+e.p.points+"  ·  Lv "+levelOf(e.p.points)));
+    else d.append(h("div","pa","❔"),h("b",null,"—"),h("small",null," "));
+    d.append(h("div","step",["🥇","🥈","🥉"][i]));pod.append(d)});
+  s.append(el("section","glass",pod));
+  const tb=h("table");tb.innerHTML="<thead><tr><th class='num'>#</th><th>Manlalaro</th><th class='num'>Lv</th><th class='num'>Puntos</th><th class='num'>Bituin</th><th class='num'>Medalya</th></tr></thead>";
+  const body=h("tbody");
+  list.forEach((e,i)=>{const tr=h("tr",e.p.id===db.current?"me":null);
+    tr.append(h("td","num",String(i+1)),el("td",null,e.p.avatar+" ",h("b",null,e.p.name),e.p.section?h("small",null,"  ·  "+e.p.section):null),
+      h("td","num",String(levelOf(e.p.points))),h("td","num",String(e.p.points)),h("td","num",e.t.stars+"/"+MAXSTARS),h("td","num",String(Object.keys(e.p.badges).length)));
+    body.append(tr)});
+  tb.append(body);
+  s.append(el("section","card",h("h2","sec-title","Lahat ng manlalaro sa device na ito"),el("div","tbl-wrap",tb)),
+    h("p","note","Ang leaderboard ay para sa mga manlalarong naka-save sa device na ito. Kumita ng puntos sa bawat tamang sagot; mas mataas sa Katamtaman at Mahirap, may bonus sa bilis at streak."));
+}
+
+/* ---------- Profile / records ---------- */
+function profileScreen(){
+  const p=me(),s=screen("profile-screen"),t=totals(p),xp=xpInfo(p.points);
+  s.append(pageHead("Aking Talaan"));
+  const avs=h("div","avatars");
+  AVATARS.forEach(a=>{const b=h("button","av",a);b.type="button";b.setAttribute("role","radio");b.setAttribute("aria-checked",a===p.avatar?"true":"false");
+    b.onclick=()=>{SFX.tap();p.avatar=a;persist();[...avs.children].forEach(x=>x.setAttribute("aria-checked",x===b?"true":"false"));ava.firstChild.textContent=a};avs.append(b)});
+  avs.setAttribute("role","radiogroup");avs.setAttribute("aria-label","Palitan ang avatar");
+  const ava=el("div","ava",p.avatar,h("span","lv","Lv "+xp.lv));
+  s.append(el("section","glass profile",
+    el("div","prof-top",ava,el("div","who",h("h1",null,p.name),el("p",null,h("span","rank",rank(xp.lv)),(p.section?p.section+"  ·  ":"")+"Nagsimula: "+fmt(p.created)))),
+    el("div","meter",el("div","lab",h("span",null,"XP papuntang Lv "+(xp.lv+1)),h("span",null,xp.into+" / "+xp.span)),track(xp.frac,"xp")),
+    el("div","field",h("small",null,"Palitan ang avatar"),avs)));
+  const acc=p.stats.answered?Math.round(p.stats.correct/p.stats.answered*100):0;
+  const st=h("div","stats");
+  [["🏆 "+p.points,"Kabuuang puntos"],["🚀 Lv "+xp.lv,rank(xp.lv)],["💰 ₱"+t.cash,"Kapital (sa ₱"+MAXCASH+")"],["⭐ "+t.stars,"Bituin (sa "+MAXSTARS+")"],
+   ["🎮 "+p.stats.games,"Larong natapos"],["✅ "+p.stats.correct,"Tamang sagot"],["🎯 "+acc+"%","Katumpakan"],["🔥 "+p.stats.bestStreak,"Pinakamahabang streak"],
+   ["💯 "+p.stats.perfects,"Perpektong laro"],["🛡️ "+p.stats.hardDone,"Natapos sa Mahirap"],["🎲 "+p.stats.mixBest+"/"+MIX_SIZE,"Best sa Random Mix"],["📅 "+p.days.length,"Araw na naglaro"]]
+   .forEach(([v,lab],k)=>{const d=el("div","stat",h("b",null,v),h("small",null,lab));d.style.animationDelay=(k*.03)+"s";st.append(d)});
+  s.append(st);
+
+  const tb=h("table");
+  tb.innerHTML="<thead><tr><th>Booth</th>"+MODE_KEYS.map(k=>"<th>"+MODES[k].icon+" "+MODES[k].name+"</th>").join("")+"<th class='num'>Pinakamataas</th><th class='num'>Nalaro</th></tr></thead>";
+  const body=h("tbody");
+  ALL.forEach(l=>{const r=p.levels[l.id],tr=h("tr");
+    tr.append(el("td",null,WORLDS[l.w].icon+" "+l.title));
+    MODE_KEYS.forEach(k=>{const m=r&&r.modes&&r.modes[k];tr.append(el("td",null,starRow(m?m.stars:0)))});
+    tr.append(h("td","num",r?r.best+" / "+size(l):"—"),h("td","num",r?String(r.plays):"0"));
+    body.append(tr)});
+  tb.append(body);
+  s.append(el("section","card",h("h2","sec-title","Iskor bawat booth at antas ng hirap"),el("div","tbl-wrap",tb)));
+
+  const hist=el("section","card",h("h2","sec-title","Mga huling laro"));
+  if(!p.history.length)hist.append(h("p","muted","Wala pang natapos na laro."));
+  else{const ht=h("table");ht.innerHTML="<thead><tr><th>Petsa</th><th>Laro</th><th>Hirap</th><th class='num'>Iskor</th><th class='num'>Puntos</th></tr></thead>";
+    const hb=h("tbody");p.history.slice(0,15).forEach(x=>{const l=BYID[x.id],M=MODES[x.mode];const tr=h("tr");
+      tr.append(h("td",null,fmt(x.at)),h("td",null,x.id==="mix"?"🎲 Random Mix":l?l.title:x.id),h("td","mtxt",M?M.icon+" "+M.name:"—"),h("td","num",x.score+" / "+x.n),h("td","num",x.pts!=null?String(x.pts):"—"));hb.append(tr)});
+    ht.append(hb);hist.append(el("div","tbl-wrap",ht))}
+  s.append(hist);
+
+  // backup / restore / delete
+  const file=h("input");file.type="file";file.accept="application/json,.json";file.hidden=true;
+  file.onchange=()=>{const f=file.files[0];if(!f)return;const rd=new FileReader();
+    rd.onload=()=>{try{const d=JSON.parse(rd.result);if(!d||typeof d.players!=="object")throw 0;
+      let k=0;Object.values(d.players).forEach(x=>{if(x&&x.id&&x.name){db.players[x.id]=fixPlayer(x);k++}});
+      persist();toast(k+" manlalaro ang naibalik mula sa backup.","📥");profileScreen()}catch(e){toast("Hindi mabasa ang file ng backup.","⚠️")}};
+    rd.readAsText(f)};
+  const del=btn("Burahin ang manlalarong ito","paper sm",()=>{
+    if(!del.classList.contains("arm")){del.classList.add("arm");setLabel(del,"Sigurado ka? Pindutin muli para burahin");return}
+    delete db.players[p.id];db.current=null;persist();toast("Nabura ang manlalaro.","🗑️");register()},"🗑️");
+  s.append(el("section","card danger",h("h2","sec-title","Backup ng progreso"),
+    h("p","muted","Naka-save ang lahat sa device na ito. Gumawa ng backup bago maglinis ng browser o lumipat ng device."),
+    el("div","row",btn("I-download ang backup","teal sm",exportData,"📤"),btn("Ibalik mula sa backup","violet sm",()=>file.click(),"📥"),file),
+    del));
+}
+function exportData(){
+  try{const blob=new Blob([JSON.stringify(db,null,2)],{type:"application/json"}),a=document.createElement("a");
+    a.href=URL.createObjectURL(blob);a.download="perya-ni-juan-backup-"+today()+".json";document.body.append(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast("Na-download ang backup.","📤")}catch(e){toast("Hindi ma-download ang backup.","⚠️")}
+}
+
+/* ---------- Boot ---------- */
+BGM.init();musicBtn();
+if(!db.seenPrelude)prelude(()=>me()?home():register());
+else if(!me())register();
+else home(true);
+</script>
+</body>
+</html>
