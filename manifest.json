@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "Perya ni Juan",
+  "short_name": "Perya",
+  "description": "Larong pampagsasanay sa Filipino: mekaniks, estruktura, at retorika.",
+  "lang": "fil",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#140d36",
+  "theme_color": "#1c1150",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

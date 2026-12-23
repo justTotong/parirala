@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#1c1150">
 <title>Perya ni Juan</title>
+<meta name="description" content="Larong pampagsasanay sa Filipino: mekaniks, estruktura, at retorika.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
 <!-- Optional web fonts: used when online, falls back to system fonts when offline -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Atkinson+Hyperlegible:wght@400;700&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -1511,6 +1517,8 @@ function exportData(){
 
 /* ---------- Boot ---------- */
 BGM.init();musicBtn();
+/* offline support and "install as app" (only works when served over http/https, not from a file) */
+if("serviceWorker" in navigator&&location.protocol.startsWith("http"))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 if(!db.seenPrelude)prelude(()=>me()?home():register());
 else if(!me())register();
 else home(true);
