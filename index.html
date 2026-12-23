@@ -416,10 +416,10 @@ td .stars{font-size:.95rem}
 
 <script>
 /* ---------- Question bank (from Gawaing Pampagsasanay sa Filipino) ---------- */
-const BANTAS=["Tuldok","Tutuldok","Kuwit","Pandamdam","Pananong","Gitling","Panipi"];
+const BANTAS=["Tuldok","Tutuldok","Tuldok-kuwit","Kuwit","Kudlit","Gitling","Pandamdam","Pananong","Panipi"];
 const ASPEKTO=["Perpektibo","Imperpektibo","Kontemplatibo"];
 const PANGATNIG=["at","ngunit","o","sapagkat","kaya","kung","dahil","habang","pero","upang"];
-const NANG="Gamitin ang “nang” kapag sumasagot sa paano o kailan, o kapag katumbas ng “noong” o “upang”.";
+const NANG="Gamitin ang “nang” kapag sumasagot sa paano o kailan, o kapag katumbas ng “noong” o “upang.”";
 const NG="Gamitin ang “ng” kapag sinusundan ng pangngalan o nagpapakita ng pagmamay-ari.";
 const TEKSTO_A="Mahilig si Mark sa sports tuwing hapon naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan. Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman masipag siyang mag-ensayo. Hindi lang siya magaling sa soccer kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.";
 
@@ -451,17 +451,22 @@ const WORLDS=[
  {id:"mek3",title:"BANTAStic Explorer!",type:"opt",o:BANTAS,how:"Anong bantas ang nakakulay sa pangungusap?",items:[
   {s:"Kumain na ba kayo?",hl:"?",a:"Pananong"},
   {s:"Wow! Ang ganda ng damit mo galing ukay-ukay.",hl:"!",a:"Pandamdam"},
-  {s:"Nagdala siya ng papel, lapis, notebook at bondpaper para sa kanyang mga mag-aaral.",hl:",",a:"Kuwit"},
+  {s:"Nagdala siya ng papel, lapis, notebook, at bondpaper para sa kanyang mga mag-aaral.",hl:",",a:"Kuwit"},
   {s:"“Maghahanda kaya si Nanay ng ispageti sa kaarawan ko?” ang tanong ni bunso sa akin.",hl:"“”",a:"Panipi"},
   {s:"Hinihintay ni Jun-jun sa labas ng bahay ang kanyang ama sa kanyang pag-uwi.",hl:"-",a:"Gitling"},
   {s:"Tumakbo siya nang mabilis. Naku! Muntik na siyang madapa.",hl:"!",a:"Pandamdam"},
-  {s:"Si Liza ay mabait, masipag at responsableng ate sa kanyang mga kapatid.",hl:",",a:"Kuwit"},
-  {s:"Ang saya ko!",hl:"!",a:"Pandamdam"},
+  {s:"Si Liza ay mabait, masipag, at responsableng ate sa kanyang mga kapatid.",hl:",",a:"Kuwit"},
   {s:"Bakit ka lumiban sa klase kahapon?",hl:"?",a:"Pananong"},
-  {s:"Mag-aral ka nang mabuti upang maging matagumpay ka sa buhay.",hl:".",a:"Tuldok"}]}
+  {s:"Mag-aral ka nang mabuti upang maging matagumpay ka sa buhay.",hl:".",a:"Tuldok"},
+  {s:"Ihanda ang mga sumusunod: tubig, payong, at baon.",hl:":",a:"Tutuldok"},
+  {s:"Nagsimula ang klase sa ganap na ika-7:30 ng umaga.",hl:":",a:"Tutuldok"},
+  {s:"Maagang gumising si Ben; agad siyang nagluto ng almusal para sa pamilya.",hl:";",a:"Tuldok-kuwit"},
+  {s:"Mahal ko ang aking pamilya; sila ang aking lakas at inspirasyon.",hl:";",a:"Tuldok-kuwit"},
+  {s:"Tayo’y magtulungan sa paglilinis ng ating silid-aralan.",hl:"’",a:"Kudlit"},
+  {s:"Ang bata’t matanda ay nakiisa sa pista ng bayan.",hl:"’",a:"Kudlit"}]}
 ]},
-{name:"Estruktura",sub:"Ayos ng pangungusap, “nang” at “ng”, bahagi ng pananalita",icon:"🧱",c:"#1fae9f",d:"#0f7a70",levels:[
- {id:"est1",title:"Karaniwan o Di-karaniwan?",type:"opt",fixed:true,o:["Karaniwan","Di-karaniwan"],how:"Tukuyin ang ayos ng pangungusap.",tip:"Karaniwan kapag nauuna ang panaguri. Di-karaniwan kapag nauuna ang simuno at may “ay”.",items:[
+{name:"Estruktura",sub:"Ayos ng pangungusap, “nang” at “ng,” bahagi ng pananalita",icon:"🧱",c:"#1fae9f",d:"#0f7a70",levels:[
+ {id:"est1",title:"Karaniwan o Di-karaniwan?",type:"opt",fixed:true,o:["Karaniwan","Di-karaniwan"],how:"Tukuyin ang ayos ng pangungusap.",tip:"Karaniwan kapag nauuna ang panaguri. Di-karaniwan kapag nauuna ang simuno at may “ay.”",items:[
   {s:"Si Mae ay nagluto ng adobo.",a:"Di-karaniwan"},
   {s:"Lumipad ang malaking agila sa ibabaw ng bundok.",a:"Karaniwan"},
   {s:"Ang matamis na mangga ay binili ni Marco.",a:"Di-karaniwan"},
@@ -484,16 +489,16 @@ const WORLDS=[
   {a:["Si Carlo ay mabilis na tumakbo papunta sa tindahan."]},
   {a:["Nagdala ng pagkain ang aking ina para sa amin.","Nagdala ang aking ina ng pagkain para sa amin.","Nagdala ng pagkain para sa amin ang aking ina.","Nagdala para sa amin ng pagkain ang aking ina."]}]},
  {id:"est3",title:"“Nang” o “Ng”? Alamin Mo ang Tama!",type:"opt",fixed:true,o:["★ Tama","☾ Mali"],how:"Tama ba o mali ang gamit ng “nang” at “ng” sa pangungusap?",items:[
-  {s:"Tumakbo siya ng mabilis para hindi mahuli.",a:"☾ Mali",n:"Dapat ay “nang mabilis”. "+NANG},
-  {s:"Umiyak siya ng marinig ang balita.",a:"☾ Mali",n:"Dapat ay “nang marinig”. "+NANG},
-  {s:"Nang ulan ay bumuhos, nagsiligo ang mga bata.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong”."},
+  {s:"Tumakbo siya ng mabilis para hindi mahuli.",a:"☾ Mali",n:"Dapat ay “nang mabilis.” "+NANG},
+  {s:"Umiyak siya ng marinig ang balita.",a:"☾ Mali",n:"Dapat ay “nang marinig.” "+NANG},
+  {s:"Nang ulan ay bumuhos, nagsiligo ang mga bata.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong.”"},
   {s:"Binili ko ng dalawang tinapay ang aming mekaniko ng sasakyan.",a:"★ Tama",n:NG},
   {s:"Nagdasal siya nang taimtim bago kumain.",a:"★ Tama",n:NANG},
-  {s:"Sumayaw siya ng buong giliw.",a:"☾ Mali",n:"Dapat ay “nang buong giliw”. "+NANG},
-  {s:"Nang umaga ay umalis na sila.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong”."},
+  {s:"Sumayaw siya ng buong giliw.",a:"☾ Mali",n:"Dapat ay “nang buong giliw.” "+NANG},
+  {s:"Nang umaga ay umalis na sila.",a:"★ Tama",n:"Ang “nang” dito ay katumbas ng “noong.”"},
   {s:"Binasa niya nang may damdamin ang tula.",a:"★ Tama",n:NANG},
-  {s:"Agad siyang lumapit ng tinawag siya.",a:"☾ Mali",n:"Dapat ay “nang tinawag siya”. "+NANG},
-  {s:"Lumabas kami nang bahay para magpahangin sa labas.",a:"☾ Mali",n:"Dapat ay “ng bahay”. "+NG}]},
+  {s:"Agad siyang lumapit ng tinawag siya.",a:"☾ Mali",n:"Dapat ay “nang tinawag siya.” "+NANG},
+  {s:"Lumabas kami nang bahay para magpahangin sa labas.",a:"☾ Mali",n:"Dapat ay “ng bahay.” "+NG}]},
  {id:"est4",title:"Saan ang Nang? Saan ang Ng?",type:"pick",how:"Piliin ang angkop na salita sa loob ng panaklong.",items:[
   {s:"Nagsalita siya {*nang|ng} may kumpiyansa.",n:NANG},
   {s:"Nagluto si ate {nang|*ng} masarap na mango float.",n:NG},
@@ -506,11 +511,18 @@ const WORLDS=[
   {s:"Pinagtimpla ako ng aking kuya {nang|*ng} mainit na tsokolate.",n:NG},
   {s:"Nakipag-agawan siya sa mga bata {*nang|ng} makita niyang walang nakuha ang kanyang anak sa pabitin sa isang party.",n:NANG}]},
  {id:"est5",title:"Kilos Ko, Alam Mo Ba?",type:"verb",how:"Pindutin ang pandiwa sa pangungusap, pagkatapos piliin ang aspekto nito.",items:[
-  {s:"Si Marco ay kumain ng tanghalian sa paaralan.",v:"kumain",a:"Perpektibo"},
+  {s:"Si Marco ay kumain ng tanghalian sa kantina ng paaralan.",v:"kumain",a:"Perpektibo"},
   {s:"Naglalakad ang mga bata patungong silid-aralan.",v:"Naglalakad",a:"Imperpektibo"},
-  {s:"Bukas ipapasa ni Aileen ang kanyang proyekto.",v:"ipapasa",a:"Kontemplatibo"},
-  {s:"Nagsalita ang punong guro tungkol sa disiplina.",v:"Nagsalita",a:"Perpektibo"},
-  {s:"Magluluto si Lola Saning ng tinolang manok mamaya.",v:"Magluluto",a:"Kontemplatibo"}]},
+  {s:"Ipapasa ni Aileen ang kanyang proyekto sa guro.",v:"Ipapasa",a:"Kontemplatibo"},
+  {s:"Ang punong guro ay nagsalita tungkol sa disiplina.",v:"nagsalita",a:"Perpektibo"},
+  {s:"Si Lola Saning ay magluluto ng tinolang manok para sa amin.",v:"magluluto",a:"Kontemplatibo"},
+  {s:"Naglilinis ng bakuran si Tatay tuwing Sabado.",v:"Naglilinis",a:"Imperpektibo"},
+  {s:"Binasa ni Ana ang liham ng kanyang kaibigan.",v:"Binasa",a:"Perpektibo"},
+  {s:"Sasayaw ang mga mag-aaral sa palatuntunan.",v:"Sasayaw",a:"Kontemplatibo"},
+  {s:"Ang mga magsasaka ay nagtatanim ng palay sa bukid.",v:"nagtatanim",a:"Imperpektibo"},
+  {s:"Tumulong si Rico sa kanyang kapitbahay.",v:"Tumulong",a:"Perpektibo"},
+  {s:"Iniluluto ni Nanay ang paborito naming pansit.",v:"Iniluluto",a:"Imperpektibo"},
+  {s:"Dadalo ang buong pamilya sa kasal ng aking pinsan.",v:"Dadalo",a:"Kontemplatibo"}]},
  {id:"est6",title:"Gamitin si Pangatnig!",type:"opt",o:PANGATNIG,how:"Piliin ang pangatnig na bubuo sa pangungusap.",items:[
   {s:"Gusto kong sumama sa inyo, ______ may kailangan akong tapusin.",a:["ngunit","pero"]},
   {s:"Nag-aaral siya nang mabuti ______ makapasa sa pagsusulit.",a:"upang"},
@@ -523,40 +535,40 @@ const WORLDS=[
   {s:"Mag-impake ka na ______ hindi ka maiwan.",a:["upang","kaya"]},
   {s:"Mabait siya sa kanyang kapwa ______ matulungin pa.",a:"at"}]},
  {id:"est7",title:"Piliin Mo Ako! Ang Hamon ni Panghalip",type:"pick",how:"Piliin ang tamang panghalip sa loob ng panaklong.",items:[
-  {s:"Si Charles ang nagwalis ng classroom, {ako|*siya} rin ang nag-ayos ng mga upuan."},
+  {s:"Si Charles ang nagwalis ng silid-aralan, {ako|*siya} rin ang nag-ayos ng mga upuan."},
   {s:"Lahat ng mag-aaral ay sumali sa sabayang pagbigkas kaya {kami|*sila} ay nagpakita ng magandang palabas."},
   {s:"Pinuri {ako|*siya} ni Gng. Marfil dahil sa kanyang magandang proyekto."},
-  {s:"Si Maricel at Loyda ay magkakapitbahay, {*sila|tayo} din ay magkakaibigan mula pa noong bata."},
+  {s:"Sina Maricel at Loyda ay magkapitbahay, {*sila|tayo} rin ay magkakaibigan mula pa noong bata."},
   {s:"{*Ako|Siya} ay magsisimba mamaya kasama ko ang aking ate."},
   {s:"Nagkita {sila|*kami} ni Liza sa palengke at nagulat ako sa kanyang pagyakap sa akin."},
   {s:"Dadalaw {tayo|*sila} sa bahay ninyo mamaya, kasama nila ang kanilang lolo."},
   {s:"Nagpunta si Mila sa silid-aklatan ng kapitolyo at humiram {*siya|sila} ng aklat na gagamitin niya sa kanyang research paper."},
-  {s:"Tinawag ni Nanay Mina si Art at Stephen at sinabing {siya|*sila} ay kakain na."},
+  {s:"Tinawag ni Nanay Mina sina Art at Stephen at sinabing {siya|*sila} ay kakain na."},
   {s:"Si Carla ang tinanong ko kung {tayo|*siya} ang nagsara ng pinto nang malakas."}]}
 ]},
 {name:"Retorika",sub:"Kaisahan, diin at pagkakaugnay ng mga ideya",icon:"🎤",c:"#9b5de5",d:"#6a33b5",levels:[
  {id:"ret1",title:"Sulatin Mo, Iugnay Mo!",type:"opt",stack:true,draw:10,how:"Piliin ang tamang sagot.",items:[
-  {s:"Ano ang ibig sabihin ng kaisahan sa isang sulatin?",o:["Lahat ng ideya ay magkaiba","Tumatalakay sa iisang pangunahing ideya","Walang koneksyon ang bawat talata","Pagsasama ng iba’t ibang paksa"],a:1},
-  {s:"Ano ang kahulugan ng cohesion sa pagsulat?",o:["Pag-uulit ng salita","Pagbibigay ng diin","Ang maayos na pag-uugnay ng mga pangungusap at talata","Paggamit ng balintiyak na tinig"],a:2},
-  {s:"Alin sa mga sumusunod ang nagpapakita ng cohesion?",o:["Paggamit ng malalalim na salita","Paggamit ng tambalang pangungusap","Panandang nagpapakita ng pag-uugnay","Paggamit ng balangkas"],a:2},
-  {s:"Bakit mahalaga ang kaisahan sa pagsulat?",o:["Upang magkaroon ng magagandang salita","Upang mahikayat ang mambabasa","Upang mahaba ang sulatin","Lahat ng nabanggit"],a:1,fixed:true},
-  {s:"Alin sa mga sumusunod ang hindi nagpapakita ng cohesion?",o:["Gumamit ng pang-ugnay","Gumamit ng paulit-ulit na salita","Gumamit ng mga panghalip","Gumamit ng transitional devices"],a:1},
-  {s:"Alin sa mga sumusunod ang tumutukoy sa lohikal na pagkakaugnay-ugnay ng mga ideya?",o:["Kaisahan","Diin","Cohesion","Retorika"],a:2},
-  {s:"Ano ang ibig sabihin ng pagbibigay-diin sa isang ideya?",o:["Paggamit ng liham","Bigyang-halaga ang mahalagang impormasyon","Paggamit ng balarila","Pagpapahaba ng sulatin"],a:1},
-  {s:"Paano mapapanatili ang kaisahan ng sulatin?",o:["Panatilihin ang pokus sa paksa","Iwasan ang mga walang kaugnayang ideya","Gumamit ng kaugnay na mga detalye","Lahat ng nabanggit"],a:3,fixed:true},
-  {s:"Alin sa sumusunod ang halimbawa ng kakulangan sa kaisahan?",o:["Si Maria ay nag-aral. Siya ay pumasa.","Ang tubig ay mahalaga sa katawan. Mahalaga rin ang pag-aaral.","Nagsimula si Ana sa palengke. Umuwi siyang masaya.","Mahalaga ang edukasyon. Ito ay susi sa tagumpay."],a:1},
-  {s:"Anong estratehiya ang makatutulong upang mapanatili ang cohesion sa sulatin?",o:["Gumamit ng tayutay","Gumamit ng tambalang salita","Manatili sa isang pangunahing ideya","Gumamit ng pangngalan"],a:2},
-  {s:"Alin sa mga sumusunod ang tamang paghahati ng isang talata?",o:["Kapag may bagong ideya o paksa.","Kapag mahaba na ang pangungusap.","Kapag wala nang espasyo sa papel.","Kapag wala ka ng maidadagdag na ideya."],a:0},
-  {s:"Ano ang tawag sa pangungusap na nagpapakilala ng pangunahing ideya ng talata?",o:["Pangunahing Pangungusap","Pangwakas na Pangungusap","Pantulong na Pangungusap","Paksang-aralin"],a:0},
-  {s:"Alin sa mga sumusunod ang maaring nilalaman ng katawan ng talata?",o:["Panimula","Suporta at Paliwanag","Buod","Wakas"],a:1},
-  {s:"Kailan dapat magsimula ng bagong talata?",o:["Kapag may bagong ideya o paksa","Kapag nauubos na ang pahina","Kapag walang maisulat","Magpakilala ng paksa"],a:0},
-  {s:"Ano ang layunin ng pangwakas na talata?",o:["Magbigay ng bagong ideya","Magbigay ng buod o kongklusyon","Magpakilala ng paksa","Magsimula ng pangungusap"],a:1}]},
+  {s:"Ano ang ibig sabihin ng kaisahan sa isang sulatin?",o:["Nakatuon ang lahat ng pangungusap sa iisang pangunahing ideya","Magkakaugnay ang mga pangungusap dahil sa mga pang-ugnay at panghalip","Binibigyang-halaga ang pinakamahalagang ideya sa pamamagitan ng posisyon nito","Nakaayos ang mga ideya ayon sa pagkakasunod-sunod ng panahon"],a:0},
+  {s:"Ano ang kahulugan ng kohesyon sa pagsulat?",o:["Ang pagtuon ng buong talata sa iisang paksa","Ang maayos na pag-uugnay ng mga pangungusap at talata sa tulong ng mga pananda","Ang paglalagay ng pinakamahalagang ideya sa simula o wakas ng talata","Ang paggamit ng iba’t ibang uri ng pangungusap upang hindi maging nakababagot"],a:1},
+  {s:"Alin sa mga sumusunod ang nagpapakita ng kohesyon?",o:["Paggamit ng “gayundin,” “samantala,” at “dahil dito” upang iugnay ang mga pangungusap","Pagpili ng iisang paksa para sa buong talata","Paglalagay ng pinakamahalagang ideya sa unang pangungusap","Paghahati ng sulatin sa panimula, katawan, at wakas"],a:0},
+  {s:"Bakit mahalaga ang kaisahan sa pagsulat?",o:["Upang malinaw at hindi lumihis sa paksa ang mensahe ng sulatin","Upang maging maayos ang paglipat mula sa isang pangungusap patungo sa susunod","Upang mabigyang-diin ang pinakamahalagang ideya","Upang maging iba-iba ang haba at uri ng mga pangungusap"],a:0},
+  {s:"Alin sa mga sumusunod ang HINDI nagpapakita ng kohesyon?",o:["Paggamit ng mga pang-ugnay tulad ng “kaya” at “subalit”","Paggamit ng panghalip na tumutukoy sa naunang pangngalan","Pag-uulit ng susing salita upang ipaalala ang paksa","Biglang paglipat sa bagong ideya nang walang pang-ugnay"],a:3},
+  {s:"Alin sa mga sumusunod ang tumutukoy sa lohikal na pagkakaugnay-ugnay ng mga ideya?",o:["Kaisahan","Diin","Kohesyon","Retorika"],a:2},
+  {s:"Ano ang ibig sabihin ng pagbibigay-diin sa isang ideya?",o:["Pagpapahalaga sa pangunahing ideya sa pamamagitan ng posisyon, pag-uulit, o proporsiyon","Pag-uugnay ng mga pangungusap gamit ang mga pantransisyong salita","Pagtiyak na iisang paksa lamang ang tinatalakay ng talata","Pagsasaayos ng mga ideya mula sa pinakamadali hanggang sa pinakamahirap"],a:0},
+  {s:"Paano mapapanatili ang kaisahan ng sulatin?",o:["Tiyaking sumusuporta sa paksang pangungusap ang bawat detalye","Gumamit ng maraming pang-ugnay sa bawat pangungusap","Ilagay ang pinakamahalagang ideya sa dulo ng talata","Gawing magkakasinghaba ang lahat ng pangungusap"],a:0},
+  {s:"Alin sa sumusunod ang halimbawa ng kakulangan sa kaisahan?",o:["Mahalaga ang tubig sa katawan. Ito ang nagpapanatili ng tamang temperatura nito.","Mahalaga ang tubig sa katawan. Masaya ring magbakasyon sa probinsya.","Mahalaga ang tubig sa katawan. Kaya naman, uminom ng walong baso araw-araw.","Mahalaga ang tubig sa katawan. Kapag kulang ito, madali tayong mapagod."],a:1},
+  {s:"Anong estratehiya ang makatutulong upang mapanatili ang kohesyon sa sulatin?",o:["Gumamit ng mga pang-ugnay at panghalip na tumutukoy sa naunang ideya","Tiyaking iisang paksa lamang ang tinatalakay ng talata","Ilagay ang pinakamahalagang ideya sa unahan ng talata","Gumamit ng mga tayutay upang gumanda ang sulatin"],a:0},
+  {s:"Sa isang sanaysay tungkol sa baha, kailan dapat magsimula ng bagong talata?",o:["Kapag lilipat na mula sa mga sanhi ng baha patungo sa mga epekto nito","Kapag umabot na sa limang pangungusap ang talata","Kapag may idadagdag na halimbawa para sa parehong sanhi","Kapag gagamit ng pang-ugnay na “at” o “saka”"],a:0},
+  {s:"Ano ang tawag sa pangungusap na nagpapakilala ng pangunahing ideya ng talata?",o:["Paksang pangungusap","Pangwakas na pangungusap","Pantulong na pangungusap","Pamagat ng sulatin"],a:0},
+  {s:"Alin sa mga sumusunod ang maaaring nilalaman ng katawan ng talata?",o:["Panimulang pangungusap na pumupukaw ng interes","Mga pantulong na detalye, halimbawa, at paliwanag","Buod ng lahat ng tinalakay","Pangwakas na pahayag o mungkahi"],a:1},
+  {s:"Kailan dapat magsimula ng bagong talata?",o:["Kapag may bagong ideya o paksang tatalakayin","Kapag mahaba na ang huling pangungusap","Kapag may bagong halimbawa para sa parehong ideya","Kapag gagamit ng bagong pang-ugnay"],a:0},
+  {s:"Ano ang layunin ng pangwakas na talata?",o:["Maglahad ng bagong argumento","Magbigay ng buod o kongklusyon","Ipakilala ang paksa at layunin ng sulatin","Magdagdag ng mga halimbawa sa huling ideya"],a:1}]},
  {id:"ret2",title:"Hatiin ang Teksto ni Mark",type:"opt",stack:true,passage:TEKSTO_A,how:"Basahin ang teksto. Suriin ang kamalian sa paghahati ng pangungusap at sagutin ang tanong.",items:[
-  {s:"Alin ang tamang paghahati ng unang pangungusap?",o:["Mahilig si Mark sa sports. Tuwing hapon naglalaro siya. Ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports. Tuwing hapon, naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports tuwing hapon. Nag-iisang naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark. Sa sports tuwing hapon nag-iisang naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan."],a:1},
-  {s:"Ano ang tamang paghahati ng ikalawang pangungusap (“Minsan, sumasali rin siya...”)?",o:["Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan. Gusto niyang maging isang propesyunal na atleta balang araw. Kaya naman masipag siyang mag-ensayo.","Minsan sumasali rin siya. Sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman. Masipag siyang mag-ensayo.","Minsan, sumasali rin siya sa mga paligsahan. Sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw. Kaya naman masipag siyang mag-ensayo.","Minsan sumasali rin siya sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta balang araw kaya naman. Masipag siyang mag-ensayo."],a:0},
-  {s:"Alin ang tamang paghahati ng ikatlong pangungusap (“Hindi lang siya magaling sa soccer...”)?",o:["Hindi lang siya magaling sa soccer. Kundi pati rin sa basketball. Gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer, kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling. Sa soccer kundi pati rin sa basketball gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer kundi. Pati rin sa basketball gustong-gusto niyang matuto ng. Iba’t ibang uri ng laro."],a:0},
-  {s:"Ano ang tamang paghahati ng talata upang magkaroon ito ng mas malinaw na daloy ng ideya?",o:["Hatiin sa tatlong taludtod ang isang saknong batay sa pagkakatugma ng mga salitang ginamit sa teksto.","Hatiin sa tatlong talata: (1) hilig ni Mark sa sports, (2) pagsali sa paligsahan at pangarap na maging atleta, (3) galing sa iba’t ibang laro.","Isulat ito bilang isang mahabang talata na walang paghahati upang mapanatili ang koneksyon ng mga ideya.","Hatiin ito sa bawat pangungusap upang hindi mahirapan ang mambabasa sa pangungusap."],a:1},
-  {s:"Bakit mahalaga ang tamang paghahati ng pangungusap sa isang talata?",o:["Upang mabasa ito ng malakas.","Upang magkaroon ng mas maraming pangungusap sa isang sanaysay.","Upang maputol ang mga ideya at gawing mas maikli ang teksto.","Upang mas madaling basahin at maunawaan ang mga ideya."],a:3}]}
+  {s:"Alin ang tamang paghahati ng unang pangungusap?",o:["Mahilig si Mark sa sports tuwing hapon. Naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports. Tuwing hapon, naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark sa sports, tuwing hapon naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan.","Mahilig si Mark. Sa sports tuwing hapon, naglalaro siya ng soccer sa parke kasama ang kanyang mga kaibigan."],a:1},
+  {s:"Ano ang tamang paghahati ng ikalawang pangungusap (“Minsan, sumasali rin siya...”)?",o:["Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan. Gusto niyang maging isang propesyunal na atleta balang araw, kaya naman masipag siyang mag-ensayo.","Minsan, sumasali rin siya sa mga paligsahan. Sa kanilang paaralan, gusto niyang maging isang propesyunal na atleta balang araw, kaya naman masipag siyang mag-ensayo.","Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan, gusto niyang maging isang propesyunal na atleta balang araw. Kaya naman masipag siyang mag-ensayo.","Minsan, sumasali rin siya sa mga paligsahan sa kanilang paaralan gusto niyang maging isang propesyunal na atleta. Balang araw, kaya naman masipag siyang mag-ensayo."],a:0},
+  {s:"Alin ang tamang paghahati ng ikatlong pangungusap (“Hindi lang siya magaling sa soccer...”)?",o:["Hindi lang siya magaling sa soccer kundi pati rin sa basketball. Gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer. Kundi pati rin sa basketball. Gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer kundi pati rin sa basketball, gustong-gusto niyang matuto ng iba’t ibang uri ng laro.","Hindi lang siya magaling sa soccer kundi pati rin. Sa basketball, gustong-gusto niyang matuto ng iba’t ibang uri ng laro."],a:0},
+  {s:"Ano ang tamang paghahati ng talata upang magkaroon ito ng mas malinaw na daloy ng ideya?",o:["Hatiin sa dalawang talata: (1) hilig ni Mark sa sports at pagsali sa paligsahan, (2) pangarap na maging atleta at galing sa iba’t ibang laro.","Hatiin sa tatlong talata: (1) hilig ni Mark sa sports, (2) pagsali sa paligsahan at pangarap na maging atleta, (3) galing sa iba’t ibang laro.","Panatilihin bilang isang talata at huwag nang galawin ang mga pangungusap dahil iisa lamang ang paksa nito.","Gawing hiwalay na talata ang bawat pangungusap upang mas madali itong basahin."],a:1},
+  {s:"Bakit mahalaga ang tamang paghahati ng pangungusap sa isang talata?",o:["Upang maging mas maikli ang bawat pangungusap sa talata.","Upang dumami ang pangungusap at humaba ang sanaysay.","Upang maiwasan ang paggamit ng mga pang-ugnay sa loob ng pangungusap.","Upang mas madaling basahin at maunawaan ang mga ideya."],a:3}]}
 ]}];
 
 /* ---------- Setup ---------- */
@@ -653,7 +665,7 @@ function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.rando
 function norm(s){return s.toLowerCase().replace(/[.?!]+$/,"").replace(/\s+/g," ").trim()}
 function screen(cls){
   clearInterval(qTimer);closeSheet();
-  if(typeof BGM!=="undefined")BGM.setLevel(cls==="play"?.45:1);
+  if(typeof BGM!=="undefined"){BGM.setLevel(cls==="play"?.45:1);if(cls!=="play")BGM.play(null)}
   app.innerHTML="";const s=h("div","screen "+(cls||""));app.append(s);window.scrollTo(0,0);return s}
 function setWorld(node,w){node.style.setProperty("--wc",w.c);node.style.setProperty("--wd",w.d)}
 function setMode(node,M){node.style.setProperty("--mc",M.c)}
@@ -702,7 +714,8 @@ const SFX={
    Default: an original carnival waltz generated live with Web Audio (free, offline, no file needed).
    Optional: put any royalty-free track named "bgm.mp3" beside this file and it will be used instead. */
 const midi=n=>{const m=n.match(/^([A-G])(#?)(\d)$/);return({C:0,D:2,E:4,F:5,G:7,A:9,B:11}[m[1]]+(m[2]?1:0))+(+m[3]+1)*12};
-const hz=n=>440*Math.pow(2,(midi(n)-69)/12);
+const hz2=m=>440*Math.pow(2,(m-69)/12);
+const hz=n=>hz2(midi(n));
 const CHORDS={C:["C3",["G3","C4","E4"]],G:["G2",["B3","D4","G4"]],G7:["G2",["B3","D4","F4"]],F:["F2",["A3","C4","F4"]],Am:["A2",["A3","C4","E4"]],Dm:["D3",["A3","D4","F4"]]};
 /* 32 bars of 3/4: [chord, [[note,beats],...]] */
 const SONG=[
@@ -716,8 +729,24 @@ const SONG=[
  ["C",[["E5",1],["C5",1],["G4",1]]],["G7",[["B4",1],["D5",1],["F5",1]]],["C",[["C5",2],["G4",1]]],["C",[["C5",3]]]
 ];
 const BEAT=60/150;
+/* ---------- Booth music ----------
+   Menus play the waltz above. Every booth gets its own generated theme (key, chord progression, melody, instrument).
+   Intensity (0 to 1) rises with the booth's place in the perya, the difficulty, and progress through the round:
+   faster tempo, then drums, a driving bass, arpeggios, a brighter sound, and a minor key. */
+const SCALES={major:[0,2,4,5,7,9,11],minor:[0,2,3,5,7,8,10]};
+const PROGS={major:[[0,4,5,3],[0,5,3,4],[5,3,0,4],[0,3,4,3],[0,3,5,4]],minor:[[0,5,2,6],[0,3,6,2],[0,6,5,6],[0,3,4,0],[5,3,0,4]]};
+const ROOTS=[60,62,64,65,67,57,59];
+const TIMBRE=[{lead:"sine",bell:true},{lead:"triangle",pluck:true},{lead:"square"}];   // Mekaniks, Estruktura, Retorika
+const MODE_HEAT={easy:0,avg:.2,hard:.4};
+function seeded(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  return()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return(h>>>0)/4294967296}}
+function themeFor(l,M,progress){
+  const k=l?ALL.indexOf(l):3,pos=l?k/Math.max(1,ALL.length-1):.5;
+  const base=Math.min(.9,.05+pos*.45+(MODE_HEAT[M.key]||0));
+  return{id:(l?l.id:"mix")+"|"+M.key,seed:l?l.id:"mix",w:l?l.w:-1,k,base,I:Math.min(1,base+.1*(progress||0))};
+}
 const BGM={
-  on:false,timer:null,bus:null,next:0,bar:0,level:1,
+  on:false,timer:null,bus:null,lp:null,next:0,bar:0,level:1,theme:null,nb:null,
   file:null,useFile:false,
   init(){
     try{const a=new Audio();a.loop=true;a.preload="auto";
@@ -736,8 +765,10 @@ const BGM={
     this.on=true;
     if(this.useFile){this.file.volume=.35*this.level;this.file.play().catch(()=>{this.on=false});return}
     try{const c=this.ctx();
+      // tones -> lowpass -> bus (volume) -> compressor -> speakers; drums skip the lowpass
       this.bus=c.createGain();this.bus.gain.setValueAtTime(0,c.currentTime);this.bus.gain.linearRampToValueAtTime(this.level,c.currentTime+2);
-      const lp=c.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3200;this.bus.connect(lp).connect(c.destination);
+      const comp=c.createDynamicsCompressor();this.bus.connect(comp).connect(c.destination);
+      this.lp=c.createBiquadFilter();this.lp.type="lowpass";this.lp.frequency.value=this.theme?1600+this.theme.I*4200:3200;this.lp.connect(this.bus);
       this.next=c.currentTime+.15;this.bar=0;
       this.timer=setInterval(()=>this.tick(),120);this.tick();
     }catch(e){this.on=false}
@@ -757,13 +788,96 @@ const BGM={
     if(this.bus&&actx){this.bus.gain.cancelScheduledValues(actx.currentTime);this.bus.gain.setTargetAtTime(v,actx.currentTime,.4)}
   },
   toggle(){db.music=!db.music;persist();if(db.music)this.start();else this.stop();musicBtn()},
+  /* spec from themeFor(), or null for the menu waltz; same booth again only updates the intensity */
+  play(spec){
+    if(this.file)this.file.playbackRate=spec?1+spec.I*.15:1;
+    if(!spec){if(this.theme){this.theme=null;this.bar=0;this.duck()}return}
+    if(this.theme&&this.theme.id===spec.id){this.theme.I=spec.I;return}
+    this.theme=this.build(spec);this.duck();
+  },
+  /* short dip in volume so a theme change does not clash */
+  duck(){
+    if(!this.on||this.useFile||!this.bus||!actx)return;
+    const g=this.bus.gain,t=actx.currentTime;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.12);g.setTargetAtTime(this.level,t+.45,.3);
+  },
+  build(spec){
+    const r=seeded(spec.seed),minor=spec.w===2||spec.base>=.55||(spec.w<0&&r()<.5),sc=minor?"minor":"major";
+    const th={id:spec.id,I:spec.I,base:spec.base,scale:SCALES[sc],prog:PROGS[sc][r()*PROGS[sc].length|0],
+      root:ROOTS[(spec.k*3)%7],tim:spec.w<0?{lead:"triangle",bell:true}:TIMBRE[spec.w],bar:0};
+    th.mel=this.compose(r,th);
+    return th;
+  },
+  /* 8-bar melody on eighth-note slots: [scale step, length, start slot]; denser when the booth is harder */
+  compose(r,th){
+    const dense=th.base>=.4,bars=[];let s=7+(r()*3|0)*2;
+    const near=(deg,from)=>[deg,deg+2,deg+4].flatMap(x=>[x,x+7]).filter(x=>x>=4&&x<=16).sort((a,b)=>Math.abs(a-from)-Math.abs(b-from))[0];
+    for(let b=0;b<4;b++){
+      const deg=th.prog[b],notes=[];let slot=0;
+      while(slot<8){
+        let len=dense?(r()<.7?1:2):(r()<.6?2:r()<.7?4:1);if(slot+len>8)len=8-slot;
+        if(slot===0||slot===4)s=near(deg,s);else s=Math.max(4,Math.min(16,s+[-2,-1,-1,1,1,2][r()*6|0]));
+        if(slot===0||r()>(dense?.15:.1))notes.push([s,len,slot]);
+        slot+=len;
+      }
+      bars.push(notes);
+    }
+    bars.push(...bars.slice(0,3),[[near(th.prog[3],9),4,0],[near(th.prog[3],7),4,4]]);
+    return bars;
+  },
   voice(f,t,d,type,v,detune){
     const c=actx,o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;if(detune)o.detune.value=detune;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.setTargetAtTime(v*.6,t+.05,.08);g.gain.setTargetAtTime(0,t+d*.85,.05);
-    o.connect(g).connect(this.bus);o.start(t);o.stop(t+d+.3);
+    o.connect(g).connect(this.lp);o.start(t);o.stop(t+d+.3);
+  },
+  noise(){
+    if(!this.nb){const c=actx,b=c.createBuffer(1,c.sampleRate*.5|0,c.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.nb=b}
+    return this.nb;
+  },
+  hit(t,dur,v,hp){
+    const c=actx,s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=this.noise();f.type="highpass";f.frequency.value=hp;
+    g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+dur);s.connect(f).connect(g).connect(this.bus);s.start(t);s.stop(t+dur+.02);
+  },
+  hat(t,v){this.hit(t,.045,v,7000)},
+  snare(t){this.hit(t,.14,.11,1500)},
+  kick(t){
+    const c=actx,o=c.createOscillator(),g=c.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(42,t+.13);
+    g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.001,t+.22);o.connect(g).connect(this.bus);o.start(t);o.stop(t+.25);
   },
   tick(){
-    while(this.next<actx.currentTime+.5){this.playBar(SONG[this.bar],this.next);this.next+=3*BEAT;this.bar=(this.bar+1)%SONG.length}
+    while(this.next<actx.currentTime+.5)this.next+=this.theme?this.playTheme(this.next):this.waltz(this.next);
+  },
+  waltz(t){
+    this.lp.frequency.setTargetAtTime(3200,t,.3);
+    this.playBar(SONG[this.bar],t);this.bar=(this.bar+1)%SONG.length;return 3*BEAT;
+  },
+  /* one 4/4 bar of the booth theme; returns its length in seconds */
+  playTheme(t){
+    const th=this.theme,I=th.I,beat=60/(92+I*68),e=beat/2,b=th.bar++,deg=th.prog[b%4];
+    const f=s=>hz2(th.root+12*Math.floor(s/7)+th.scale[((s%7)+7)%7]);
+    const triad=[deg,deg+2,deg+4];
+    this.lp.frequency.setTargetAtTime(1600+I*4200,t,.5);
+    // chords: soft pad when calm, off-beat stabs when intense
+    if(I<.5)triad.forEach(s=>this.voice(f(s),t,beat*3.9,"triangle",.022));
+    else for(let k=0;k<4;k++)triad.forEach(s=>this.voice(f(s),t+k*beat+e,e*.6,"square",.012));
+    // bass: whole notes, then halves, then quarters, then pumping eighths
+    const bf=f(deg-14),b5=f(deg-10);
+    if(I<.25)this.voice(bf,t,beat*3.8,"triangle",.12);
+    else if(I<.5){this.voice(bf,t,beat*1.8,"triangle",.12);this.voice(b5,t+2*beat,beat*1.8,"triangle",.1)}
+    else if(I<.75)[bf,bf,b5,bf].forEach((x,k)=>this.voice(x,t+k*beat,beat*.85,"triangle",.13));
+    else for(let k=0;k<8;k++)this.voice(k%2?bf*2:bf,t+k*e,e*.8,"sawtooth",.06);
+    // arpeggio: eighths, then sixteenths
+    if(I>=.35){const n=I>=.7?16:8,st=4*beat/n;for(let k=0;k<n;k++)this.voice(f(triad[k%3]+7),t+k*st,st*.8,"sine",.025)}
+    // melody, doubled with a buzzy layer when intense
+    th.mel[b%8].forEach(([s,len,slot])=>{const at=t+slot*e,d=len*e*.92,fr=f(s);
+      this.voice(fr,at,th.tim.pluck?Math.min(d,e*1.2):d,th.tim.lead,th.tim.lead==="square"?.035:.07);
+      if(th.tim.bell)this.voice(fr*2,at,d*.6,"sine",.018,5);
+      if(I>=.6)this.voice(fr,at,d,"sawtooth",.02,8)});
+    // drums come in step by step
+    if(I>=.2)for(let k=0;k<4;k++)if(k%2===0||I>=.75)this.kick(t+k*beat);
+    if(I>=.4){const n=I>=.75?16:8;for(let k=0;k<n;k++)this.hat(t+k*4*beat/n,k%2?.035:.06)}
+    if(I>=.55){this.snare(t+beat);this.snare(t+3*beat)}
+    if(I>=.7&&b%4===3){this.snare(t+3.5*beat);this.snare(t+3.75*beat)}
+    return 4*beat;
   },
   playBar([ch,mel],t){
     const [bass,tri]=CHORDS[ch];
@@ -914,7 +1028,7 @@ function register(){
     const n=name.value.trim().replace(/\s+/g," ");
     if(!n){name.focus();name.classList.remove("shake");void name.offsetWidth;name.classList.add("shake");SFX.no();return}
     const same=Object.values(db.players).find(p=>p.name.toLowerCase()===n.toLowerCase());
-    if(same){db.current=same.id;persist();toast("May manlalaro nang “"+same.name+"”. Ipinagpatuloy ang kanyang laro.","👋");home();return}
+    if(same){db.current=same.id;persist();toast("May manlalaro nang “"+same.name+".” Ipinagpatuloy ang kanyang laro.","👋");home();return}
     SFX.ok();createPlayer(n,sec.value.trim(),av);home(false,true);
   };
   s.append(form);
@@ -1016,6 +1130,7 @@ const pickOne=a=>a[Math.random()*a.length|0];
 function renderItem(){
   const e=cur.items[cur.i],l=e.l,it=e.it,n=cur.items.length,w=WORLDS[l.w],M=MODES[cur.mode],T=timeFor(l,M);
   const s=screen("play");setWorld(s,w);setMode(s,M);
+  BGM.play(themeFor(cur.mix?null:l,M,cur.i/n));   // booth theme; grows more intense as the round goes on
   cur.usedHint=false;
   const quit=btn("","ghost sm",()=>{
     if(quit.classList.contains("arm")){home();return}
