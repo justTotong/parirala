@@ -2,7 +2,7 @@
    The game page is fetched fresh when online (so updates arrive) and served from the cache when offline.
    Everything else (icons, fonts) is served from the cache first.
    Change VERSION whenever these files change so phones drop the old copy. */
-const VERSION = "perya-v1";
+const VERSION = "perya-v2";
 const CORE = [
   "./",
   "./index.html",
